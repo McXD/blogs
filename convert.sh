@@ -12,7 +12,7 @@ mkdir -p ./out
 
 pandoc "$DOC" \
   --pdf-engine=xelatex \
-  -H header-cn.tex \
+  -H header.tex \
   -V fontsize=10pt \
   -V smart \
   -o "./out/${BASENAME}.pdf"

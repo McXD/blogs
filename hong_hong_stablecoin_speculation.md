@@ -4,6 +4,8 @@ author: Feng Yunlin
 date: 2026-03-02
 ---
 
+<!-- The utility of cross-chain bridges -->
+
 ## Thesis
 
 Hong Kong's Stablecoin Ordinance, effective August 2025, might be read not simply as a crypto regulation but as an act of perimeter-drawing. One way to interpret what the HKMA appears to be doing is establishing a regulated enclosure on the public blockchain: a defined space where participants are known, compliant, and institutionally accountable, while the underlying infrastructure remains open. If this reading is right, the stablecoin is the foundation of that perimeter: the asset that determines who is inside and who is outside, and that carries the compliance obligation with it as it moves across the chain. Whether this is what the HKMA actually intends, and whether the architecture holds up in practice, is what this piece tries to think through.

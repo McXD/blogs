@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Biweekly News Digest · Mar 14 – Mar 28, 2026</title>
+<style>
+@page {
+    margin: 20mm 25mm;
+    @bottom-center {
+        content: counter(page);
+        font-family: 'Noto Sans', sans-serif;
+        font-size: 10px;
+        color: #999;
+    }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Segoe UI', 'Noto Sans CJK SC', sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+header {
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 10px;
+    margin-bottom: 36px;
+}
+header h1 {
+    font-size: 15px;
+    font-weight: normal;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+header .range {
+    font-size: 11px;
+    color: #666;
+    margin-top: 4px;
+}
+.day {
+    margin-bottom: 8px;
+}
+.day-label {
+    display: none;
+}
+.entry {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    grid-template-areas:
+        "date header"
+        ". notes";
+    column-gap: 20px;
+    row-gap: 8px;
+    margin-bottom: 24px;
+}
+.entry-date {
+    grid-area: date;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #aaa;
+    text-align: right;
+    padding-top: 3px;
+    line-height: 1.4;
+}
+.entry-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+}
+.entry-tags .tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #888;
+    background: #f0f0f0;
+    border-radius: 3px;
+    padding: 1px 5px;
+}
+.entry-header {
+    grid-area: header;
+    min-width: 0;
+}
+.entry-title {
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+.entry-title a {
+    color: inherit;
+    text-decoration: none;
+}
+.entry-title a:hover {
+    text-decoration: underline;
+}
+.entry-meta {
+    font-size: 11px;
+    color: #999;
+    letter-spacing: 0.02em;
+    margin-top: 4px;
+}
+.entry-notes {
+    grid-area: notes;
+    font-size: 11px;
+    color: #333;
+    line-height: 1.65;
+    min-width: 0;
+}
+.entry-notes p {
+    margin-top: 8px;
+}
+.entry-notes p:first-child {
+    margin-top: 0;
+}
+.entry-notes p.note-heading {
+    font-weight: bold;
+    margin-top: 12px;
+}
+.entry-notes p.note-heading:first-child {
+    margin-top: 0;
+}
+.entry-notes .callout {
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-left: 2px solid #ccc;
+    color: #555;
+}
+.entry-notes .callout:first-child {
+    margin-top: 0;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Biweekly News Digest</h1>
+  <div class="range">Mar 14 – Mar 28, 2026</div>
+</header>
+
+<div class="day">
+  <div class="day-label">Mar<br>28</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>28</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.cnbc.com/2026/03/27/anthropic-cybersecurity-stocks-ai-mythos.html">Cybersecurity stocks fall on report Anthropic is testing a powerful new model</a></div>
+      <div class="entry-tags"><span class="tag">AI</span><span class="tag">Sell-the-News</span></div>
+      <div class="entry-meta">cnbc.com</div>
+    </div>
+    <div class="entry-notes"><p>2026年3月27日美股交易中，网络安全板块因Anthropic内部草稿泄露而集体暴跌。CrowdStrike (CRWD) 下跌约7-7.5%，Palo Alto Networks (PANW) 下跌约6%，Zscaler (ZS) 等其他个股跌幅超过5%，Cloudflare (NET) 下跌约3.4%，整个板块单日市值蒸发数十亿美元。核心原因是泄露的Claude Mythos模型草稿中提到，该模型在网络安全能力上“far ahead of any other AI model”，并“presages an upcoming wave of models that can exploit vulnerabilities in ways that far outpace the efforts of defenders”，带来“unprecedented cybersecurity risks”。这份草稿没有公布具体benchmark数据，仅靠这些定性表述就引发市场对AI进攻能力颠覆传统防御工具的恐慌。</p>
+<p>AI使得进攻端门槛大幅降低，低技能攻击者借助先进模型就能自动化发现零日漏洞、生成复杂exploit、实现全链路自主攻击。防御端则面临滞后压力，传统依赖签名、规则或人工分析的工具（如端点防护、SIEM、代码扫描）容易被AI生成的适应性恶意代码绕过，导致攻防不对称加剧。Anthropic自己也强调需优先帮助防御者准备，反映出AI既是进攻加速器，也是未来防御升级的推动力，但短期内市场更担忧传统厂商的护城河被削弱。</p>
+<p>AI协助攻击已成现实。想到前几天发生的事，Python库LiteLLM遭供应链攻击，Andrej Karpathy在X上发帖称其为“Software horror”，并指出攻击者“vibe code”导致恶意代码粗糙，制造了指数级fork bomb消耗RAM，才让受害者机器崩溃而意外暴露；如果攻击者代码更干净，后门可能潜伏数天至数周而不被发现。</p>
+<div class="callout">市场的逻辑：AI正在重塑网络安全的范式，从“人类速度 + 规则/签名驱动的防御”转向“AI驱动的攻防军备竞赛”。在新的paradigm下，进攻端的优势可能暂时或结构性领先，导致传统防御厂商的盈利能力、增长速度和定价权面临冲击，即使整体安全需求不减反增。未来需要AI来对抗AI，这些老牌公司可能就被淘汰了。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>28</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-27/russia-set-to-ban-gasoline-exports-from-april-1-as-prices-jump">Russia Set to Ban Gasoline Exports From April 1 as Prices Jump</a></div>
+      <div class="entry-tags"><span class="tag">Oil</span><span class="tag">Geopolitics</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>Russia&#x27;s government confirmed a ban on gasoline exports starting April 1, 2026, until July 31, to <em>stabilize domestic prices and meet seasonal agricultural demand</em>, echoing similar measures in 2023-2024 after refinery disruptions.</p>
+<p>This decision compounds global energy strains from Iran&#x27;s recent Strait of Hormuz closure and Ukrainian drone strikes on Russian refineries, removing about 117,000 barrels per day of refined product from international markets.</p>
+<p>Analysts predict 15-20% spikes in European pump prices due to the multiplied supply shock, highlighting vulnerabilities in reliant import chains despite Russia&#x27;s ongoing crude exports.</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>28</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://x.com/Barchart/status/2037651968060166447">MSFT closes below its 200-week moving average for the first time in more than 13 years</a></div>
+      <div class="entry-tags"><span class="tag">AI</span><span class="tag">Stock</span><span class="tag">Technical</span></div>
+      <div class="entry-meta">x.com</div>
+    </div>
+    <div class="entry-notes"><p>微软股价2026年迄今承压明显，累计下跌约25%-26%（YTD），表现为Magnificent 7中最差之一，从2025年10月高点（约539美元）回落超30%，当前围绕350-370美元区间震荡，3月27日收于356.77美元，较前一日下跌约2.3%-2.5%，盘中触及356美元附近低点。这一表现主要源于市场对AI巨额资本开支的担忧：近期财报显示Capex激增至375亿美元（同比+66%），远超预期，导致Cloud毛利率下滑至三年低点，同时Azure增长略有放缓，叠加企业对AI投资回报周期长、变现速度慢的疑虑，引发估值重估。</p>
+<p>微软的AI战略核心是把Copilot深度嵌入Microsoft 365、Teams、Outlook、Excel等自家软件生态中，借此绑定庞大企业用户基盘并实现订阅变现。但实际效果目前较为一般：尽管已有约1500万付费席位和3300万活跃用户，转化率仅约3.3%，工作场所活跃使用率仅35.8%；当用户同时能访问Copilot和ChatGPT时，76%优先选择后者，Copilot的使用份额甚至降至8%。许多用户反馈，内置Copilot在简单总结、草稿、会议回顾等低挂果子任务上可用，但复杂场景、垂直深度和创新灵活性往往不如第三方开发的插件、Custom GPTs或Claude等独立工具——后者迭代更快、上下文理解更强、自定义能力更灵活，而微软的嵌入式设计虽有安全和无缝集成优势，却显得相对“笨重”、ROI感知不足。这反映出嵌入生态的护城河优势尚未完全转化为用户粘性和付费意愿，微软正通过Agent模式、Copilot Studio和支持第三方模型来补强，但短期内仍面临第三方AI工具的激烈竞争。</p></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>27</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>27</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://international.caixin.com/2026-03-27/102428326.html">伊朗宣布关闭霍尔木兹海峡 称将“严厉惩罚”任何试图通行船舶</a></div>
+      <div class="entry-tags"><span class="tag">Iran</span><span class="tag">Geopolitics</span></div>
+      <div class="entry-meta">international.caixin.com</div>
+    </div>
+    <div class="entry-notes"><p>伊朗伊斯兰革命卫队于2026年3月27日宣布霍尔木兹海峡已关闭，禁止任何往返美国、以色列及其盟友港口的船舶通行，并警告试图穿越的船只将面临“严厉措施”。革命卫队称，当天已劝返3艘不同国籍的集装箱船，驳斥美国总统特朗普关于海峡开放或伊朗放行油轮的说法，强调海峡处于其“智能管控”之下。</p>
+<p>中远海运旗下的两艘超大型集装箱船“中海印度洋号”（CSCL Indian Ocean）和“中海北冰洋号”（CSCL Arctic Ocean）当天试图从迪拜附近海域穿越海峡离开波斯湾，船舶AIS信号标注为中国船东和中国船员，但在接近伊朗控制的拉拉克岛和格什姆岛附近突然掉头折返，目前仍滞留在波斯湾内。此事件被多家媒体视为罕见，显示即使中国船舶也需严格遵守伊朗的通行许可制度。</p>
+<div class="callout">当前关于霍尔木兹海峡的信息战极为激烈，双方叙事严重冲突。一方面，特朗普反复宣称谈判取得重大进展，伊朗已释放“巨大礼物”（放行多艘油轮），并暗示战争可能很快结束；另一方面，伊朗革命卫队则明确反驳，强调海峡已关闭并将继续执行严格管控，当天还劝返了包括中国船只在内的试图穿越船舶。实际船舶追踪数据表明，伊朗do what they say，掌握海峡主动权。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>27</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.ft.com/content/67d6e6ab-724c-4e23-b806-51fed911b766?syn-25a6b1a6=1">UBS gates €400mn property fund for up to 3 years</a></div>
+      <div class="entry-tags"><span class="tag">Real Estate</span><span class="tag">Europe</span><span class="tag">Fund</span></div>
+      <div class="entry-meta">ft.com</div>
+    </div>
+    <div class="entry-notes"><p>瑞士银行UBS于2026年3月26日宣布，暂停其德国子公司管理的Euroinvest房地产基金的赎回申请，最长可达三年。该基金规模约4.07亿欧元（约4.69亿美元），主要投资于欧洲商业地产（如办公室物业）。由于基金流动资产不足以满足大量赎回需求，且新份额发行也被暂停，此举旨在避免被迫低价出售资产，从而保护剩余投资者的利益。</p>
+<p>这一决定发生在欧洲商业房地产市场持续承压的背景下，高利率环境导致物业估值下滑，流动性低迷，而中东地区冲突升级进一步加剧了投资者风险厌恶情绪，引发更多撤资需求。该基金此前在2024年业绩转负，过去一年至2026年2月底亏损约9%。类似开放式房地产基金因资产与赎回期限不匹配而“锁仓”的情况并不罕见，此前也曾在2008年金融危机和2014年出现过。</p>
+<p>尽管基金规模相对较小，且事件目前看来较为孤立，并非系统性危机，但它凸显了商业地产领域长期面临的挑战，包括空置率压力和交易放缓。市场观察人士认为，这更多是房地产基金常见的流动性管理机制，而非2008年雷曼兄弟式崩盘的前兆，欧洲地产市场2026年或将逐步企稳，但仍需警惕潜在连锁反应。</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>27</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.reuters.com/sustainability/meta-shares-slip-after-us-jury-verdicts-raise-concerns-new-legal-exposure-2026-03-26/">Meta shares drop on fears US verdicts open door to deluge of lawsuits</a></div>
+      <div class="entry-tags"><span class="tag">Legal</span><span class="tag">Sell-the-News</span></div>
+      <div class="entry-meta">reuters.com</div>
+    </div>
+    <div class="entry-notes"><p>2026年3月25日（周三），加州洛杉矶高等法院陪审团在社交媒体成瘾设计案中裁定 Meta 和 Google 负有责任。原告是一位现年20岁的年轻女性，指控平台通过算法、通知和无限滚动等设计特征故意制造成瘾性，导致她童年和青少年时期出现严重抑郁、焦虑等精神健康问题。陪审团认定两家公司存在疏忽且未充分警告风险，判处共计约600万美元损害赔偿。这是美国首例针对社交媒体成瘾设计的陪审团胜诉案，被视为“标杆案”。</p>
+<p>这一加州成瘾案与前一天（3月24日）新墨西哥州诉Meta案形成接连败诉，后者判处Meta因误导消费者、危害儿童安全支付3.75亿美元民事罚款。两起案件均直指平台核心设计和对未成年人的危害，但加州案更聚焦产品成瘾机制本身，而非州消费者保护法下的集体罚款。Meta和Google均表示强烈反对判决，将提起上诉，强调平台设计合法、受第一修正案和Section 230保护，且会继续改善安全功能。</p>
+<p>两起标志性败诉叠加，被媒体广泛称为社交媒体行业的“Big Tobacco时刻”，直接触发3月26日市场剧烈反应：Meta股价大跌约7-8%（市值蒸发超1000亿美元），Snap下跌超10%，Reddit、Pinterest等社交媒体股同步下滑，Alphabet也下跌约3%。投资者担忧这将打开数千起类似诉讼的闸门，导致算法 redesign、合规成本激增，并可能削弱Section 230豁免权。虽然罚款金额对这些巨头而言相对有限，但长期监管和产品调整风险令华尔街重新定价整个行业前景。</p>
+<div class="callout">把社交媒体公司和上世纪的烟草公司放在一起，类比很容易引起共鸣，但这两种盈利模式和社会整体效益还是不一样的。平台此后可能会加强对青少年用户保护，利润可能受一定冲击（用户engagement），但是长远看是好的。</div></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>26</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>26</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.wsj.com/real-estate/fannie-mae-to-accept-crypto-backed-mortgages-for-the-first-time-bfa502c7">Fannie Mae to Accept Crypto-Backed Mortgages for the First Time</a></div>
+      <div class="entry-tags"><span class="tag">Crypto</span></div>
+      <div class="entry-meta">wsj.com</div>
+    </div>
+    <div class="entry-notes"><p>华尔街日报报道称，房利美（Fannie Mae）首次将接受比特币（BTC）和USDC作为传统15年或30年期住房抵押贷款首付的抵押品，这是政府支持的抵押贷款巨头与Better Home &amp; Finance及Coinbase合作推出的新项目，旨在让加密货币持有者无需出售资产即可购房，从而避免资本利得税。</p>
+<p>该产品的实际结构是双贷款模式：借款人通过Better申请标准的Fannie Mae合格主流抵押贷款（符合常规信用、收入和债务比要求），同时额外获得一笔由Better提供的私人加密贷款，用于支付首付现金；借款人将BTC或USDC转移至Coinbase托管钱包并锁定，但仍保留所有权，只要按时偿还两笔贷款，就不会因加密资产价格下跌而触发强制平仓或追加保证金。</p>
+<div class="callout">归根结底，这就是传统的crypto-backed loan：Fannie Mae仅为常规主流房贷提供担保，并未直接接受加密货币作为其担保品或承担加密波动风险，加密部分的风险和较高利率仍由借款人和Better承担，整个安排更多是政策松绑下的营销包装，而非房利美真正深度融入加密金融。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>26</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.reuters.com/sustainability/boards-policy-regulation/super-micro-sued-by-shareholders-over-china-related-criminal-case-against-co-2026-03-25">Super Micro sued by shareholders over China-related criminal case against co-founder, others</a></div>
+      <div class="entry-tags"><span class="tag">AI</span><span class="tag">Legal</span></div>
+      <div class="entry-meta">reuters.com</div>
+    </div>
+    <div class="entry-notes"><p>该集体诉讼名为<em>Bhuva v. Super Micro Computer, Inc.</em>，代表2024年4月30日至2026年3月19日期间购买或持有SMCI股票的投资者。诉讼依据《1934年证券交易法》第10(b)条和Rule 10b-5，指控公司及高管在公开声明中作出虚假或误导性陈述，或遗漏重大事实。具体包括：未披露服务器销售中很大一部分针对中国客户；这些交易违反美国出口管制法规（涉及Nvidia先进AI芯片）；公司出口合规内部控制存在重大缺陷。这些遗漏导致公司业务前景和股价被高估。2026年3月19日美国司法部（DOJ）公布针对公司联合创始人Yih-Shyan “Wally” Liaw等三人的刑事指控，成为“纠正披露”，触发诉讼。</p>
+<p>证券集体诉讼绝大多数（超过90%）不会进入审判，而是通过和解解决。公司自身未被DOJ刑事指控，且已声明涉案个人行为违反公司政策，并配合调查，这有利于公司辩护。但因涉及大规模销售、DOJ行动及股价大幅下跌，原告方有一定和解筹码。最终可能达成和解，由公司支付一定金额至赔偿基金，投资者按损失比例获得补偿。</p>
+<p>2026年3月19日DOJ指控公布后，SMCI股价在3月20日大幅下跌，单日跌幅约28%-33.3%，从约30.79美元跌至约20.53美元，市值蒸发数十亿美元。该暴跌被视为直接反映了此前未披露的出口风险和合规问题暴露。此后股价出现一定波动和部分反弹，但整体仍处于低位，分析师下调目标价并维持谨慎态度。</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>26</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://wallstreetcn.com/articles/3768419">TurboQuant“横空出世”，科技圈高呼“谷歌版DeepSeek”、“真实版Pied Piper”，华尔街“呵呵，抄底内存股”</a></div>
+      <div class="entry-tags"><span class="tag">AI</span><span class="tag">Sell-the-News</span></div>
+      <div class="entry-meta">wallstreetcn.com</div>
+    </div>
+    <div class="entry-notes"><p>2026年3月，美股存储板块（美光MU、闪迪SNDK、西部数据WDC、希捷STX等）出现明显波动，3月25日（周三）集体回调，尽管纳斯达克整体走强，但存储股逆势下跌。美光科技（MU）收盘382.09美元，跌约3.40%（前一日395.53美元），闪迪跌约5.7%，西部数据跌约4.7%，希捷跌约4%-5%。板块高贝塔特征显著，短期情绪波动放大。</p>
+<p>下跌主要由谷歌TurboQuant KV缓存压缩算法触发：该技术于3月24日发布，3月25日美股开盘前后迅速发酵，市场担忧其可在不损失准确率的前提下将AI推理阶段KV缓存内存占用压缩至少6倍，并实现最高8倍加速，被解读为可能缓解AI内存瓶颈。</p>
+<p>主流分析认为，此次回调属于短期情绪驱动，而非基本面逆转。AI推理规模化与训练共同支撑内存需求，TurboQuant主要影响推理KV缓存（占比有限），从研究到大规模商用仍需时间；Jevons悖论（效率提升往往刺激更多应用部署、更大并发和更长上下文）可能让整体内存需求不减反增。</p>
+<div class="callout">AI大规模应用必须依赖算法优化，单靠scale up太贵了。当前大模型推理中，内存（尤其是KV cache）仍是核心瓶颈。一个用户就是一个独立的cache，内存消耗随用户数量和上下文长度线性（甚至超线性）增长，一个活跃用户动辄占用十几个GB甚至数十GB资源，这与传统SaaS几乎不在一个量级（边际成本几乎为0）。内存需求不会因为算法改进而降低，因为需求太大了。</div></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>25</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>25</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-25/hk-s-top-developer-gets-2-6-billion-loan-at-multi-year-low-rate">HK’s Top Developer Gets $2.6 Billion Loan at Multi-Year Low Rate</a></div>
+      <div class="entry-tags"><span class="tag">HK</span><span class="tag">Real Estate</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>Sun Hung Kai Properties, Hong Kong&#x27;s largest developer, secured a HK$20 billion ($2.6 billion) syndicated loan from banks including HSBC and DBS at a margin of 60 basis points over Hibor, its lowest borrowing cost since at least 2022.</p>
+<p>This deal follows SHKP&#x27;s strong H1 FY2026 results, with underlying profits rising 16.7% year-over-year to HK$12.2 billion and January 2026 sales exceeding HK$9 billion, reflecting renewed investor confidence in the city&#x27;s property sector.</p>
+<p>The low-rate financing signals easing credit conditions for Hong Kong developers, contrasting earlier 2026 refinancing challenges and potentially supporting project pipelines amid global rate cuts.</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>25</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-25/pop-mart-posts-largely-in-line-revenue-profit-driven-by-labubu">Pop Mart Shares Sink 23% on Doubts Firm Can Grow Past Labubu</a></div>
+      <div class="entry-tags"><span class="tag">Earnings</span><span class="tag">Sell-the-News</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>泡泡玛特（9992.HK）于2026年3月25日发布了2025全年业绩。全年收入达到371.2亿元人民币，同比增长184.7%，略低于市场约380亿元的预期；归母净利润127.8亿元，同比增长308.8%，小幅超出预期。海外收入162.7亿元，同比增长近4倍，占比提升至44%；Monsters系列（含Labubu）贡献约142亿元，仍是核心增长引擎。毛利率显著提升至约70%，管理层指引2026年收入增长不低于20%，定调为“再基准化”的一年，强调稳健而非激进扩张。</p>
+<p>尽管业绩整体强劲，股价却在3月25日大幅跳水约22.5%，从开盘223港元左右收于168.3港元，成交量激增。这属于典型的“sell the news”反应：市场此前已将超高速增长充分计入股价，实际结果虽好但未显著超预期，尤其是对单一IP（Labubu）的依赖加剧，令投资者担忧“后Labubu时代”的可持续性；2026年20%的指引远低于此前部分机构30-40%的乐观假设，被视为增长放缓信号；叠加中国消费疲软、潜在关税风险及收藏品趋势的周期性担忧，进一步放大获利了结压力。</p>
+<p>股价大跌后，市场隐含的增长预期已显著下调。目前主流共识与公司指引趋同，2026年收入增长约22%-25%，净利润增长约21%-23%；DCF模型显示，当前股价大致隐含2026-2030年复合增长率在20%-23%左右，长期永续增长率2%-4%。这反映投资者从此前“完美高增长”预期重置为更现实的水平，若未来新IP推出和海外扩张能超预期，估值仍有修复空间；反之则可能继续承压。</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>25</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.ft.com/content/d9123d9d-c807-41d6-8a17-80ff1111834a?syn-25a6b1a6=1">China reviews $2bn Manus sale to Meta as founders barred from leaving country</a></div>
+      <div class="entry-tags"><span class="tag">AI</span><span class="tag">Geopolitics</span></div>
+      <div class="entry-meta">ft.com</div>
+    </div>
+    <div class="entry-notes"><p>中国国家发改委（NDRC）本月在北京约谈Manus CEO肖弘（Xiao Hong）和首席科学家季逸超（Ji Yichao）后，告知两人不得离开中国，直至监管审查结束。两人目前可在境内自由活动，但无法返回新加坡或前往其他国家。这属于指导性限制而非正式刑事禁令，目的是配合正在进行的交易审查，防止核心人才和技术进一步外流，目前尚未提出具体指控或立案。</p>
+<p>2025年12月，Meta宣布以约20-25亿美元收购新加坡注册的AI初创公司Manus，该公司由中国创始人于2022-2023年创立，以自主AI代理技术闻名，后将总部迁至新加坡并切断与中国业务联系。Meta称交易后无任何中国所有权，创始人肖弘将出任Meta高管，团队将整合进Meta产品。2026年1月起，中国商务部和发改委启动评估调查，重点审查是否违反技术出口管制、对外投资规定或外国直接投资规则，即使公司已“出海”，中国仍视其核心AI技术和人才为国家战略资产。目前交易在法律形式上已宣布完成并部分落地，但实际整合仍受审查影响，存在不确定性。</p>
+<p>这一事件是中美科技脱钩的对称性升级：美国通过严格的芯片出口管制试图卡住中国AI的硬件发展，而中国则转向人才与软技术控制，用出境限制和监管审查手段阻止顶级AI创业公司和人才“打包”卖给美国巨头，将其视为战略资产外流。以前是中国人才大量流向硅谷，现在中国主动“留人留技”。但人不能强留，强行行政限制可能适得其反，不仅打击国内创新积极性，还可能导致“隐形脑流失”，长期来看难以真正留住靠自由和全球机会驱动的人才。</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>25</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.cnbc.com/2026/03/24/circle-stock-craters-as-stablecoin-rival-tether-announces-audit-milestone.html">Circle posts worst day on record as proposed law could limit stablecoin yield</a></div>
+      <div class="entry-tags"><span class="tag">Stablecoin</span><span class="tag">Regulation</span></div>
+      <div class="entry-meta">cnbc.com</div>
+    </div>
+    <div class="entry-notes"><p>2026年3月24日，Circle（USDC发行方）股价暴跌约18%-22%，创上市以来单日最大跌幅，同时Coinbase股价下跌约8%-11%。直接导火索是美国参议院最新CLARITY Act草案：该草案禁止平台（包括交易所、经纪商及发行方关联方）向用户提供仅因持有稳定币余额而产生的被动收益/奖励，并明确禁止任何“经济上或功能上等同于银行存款利息”的机制，仅允许与实际活动（如交易、支付、转账、使用平台等）挂钩的奖励。</p>
+<p>Circle的商业模式高度依赖USDC储备金（主要投资短期美债和回购协议）产生的利息收入，这部分收入占其总营收的95%以上。此前，Circle通过与Coinbase等合作伙伴分享部分利息，形成“被动收益率”激励（Coinbase曾提供约4% APY），从而驱动USDC流通量增长和用户黏性。新草案若通过，将切断这一被动分润路径，导致USDC对“闲置资金持有者”的吸引力下降，储备规模增长放缓，最终压缩Circle的利息收入规模。虽然Circle短期可能保留更多内部利息，但市场担忧长期流通量和增长天花板被封顶，引发估值重估。</p>
+<p>反对稳定币被动收益率的主要是传统银行和部分监管者，他们的理论依据在于金融稳定和货币政策考量。需求存款即活期或支票账户，是银行核心廉价资金来源，被动收益率稳定币相当于高收益的数字版活期存款，可能导致数万亿美元存款从银行流出，削弱银行放贷能力并放大挤兑风险。从历史看，1930年代大萧条前银行间为争夺活期存款而进行的利率战，被认为加剧了银行倒闭风险，因为高资金成本会迫使银行转向更高风险资产。稳定币若提供类似无风险被动收益，则会规避银行资本要求、准备金和存款保险等监管，形成不公平竞争，同时可能干扰货币创造机制和美联储政策传导。</p>
+<p>支持方则认为，稳定币的核心价值在于区块链原生的支付效率、全球即时结算和透明度，而非收益率本身，禁止被动收益会将资金推向链上DeFi，反而提升生态活力。现代监管工具如资本要求和流动性覆盖率已足以管控风险，无需回归旧式利率管制。这本质上是银行与加密行业在数字现金与银行存款边界上的博弈，草案是双方妥协结果。</p>
+<p>从长远看，如果被动收益率分发被禁止，稳定币发展将回归其作为支付和结算工具的核心定位，而非数字储蓄产品（类似MMF）。用户增量主要来自真实需求驱动，包括跨境支付与企业资金管理、DeFi链上流动性、机构合规采用以及新兴区块链场景如AI代理支付和实时结算等。</p>
+<p>关于储备金收益率的分配，理论上应主要归属发行方Circle，因为储备管理、风险承担和合规成本由其承担，用户已通过稳定性和便利性获得核心价值，额外被动收益并非必需。实际可通过活动-based激励间接分享，例如交易费返还、支付量奖励或忠诚计划，也可发展独立tokenized货币市场基金产品，让寻求收益的用户选择专用工具，而非绑定在支付型稳定币上。</p>
+<p>整体而言，此草案虽短期冲击Circle估值，但可能促使行业回归本质，稳定币长期胜负取决于支付实用性、链上深度集成和全球采用，而非收益率附加。目前法案仍为草案，最终文本和实施细则仍有调整空间。</p>
+<div class="callout">关于禁止稳定币被动发息的传言，早在1月就已流出，此次sell the news是因为看到了白底黑字的draft。</div></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>24</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>24</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.wsj.com/finance/stocks/nyse-partners-with-securitize-to-develop-24-7-tokenized-securities-platform-871a4c7e?">NYSE Partners With Securitize to Develop 24/7 Tokenized Securities Platform</a></div>
+      <div class="entry-tags"><span class="tag">Tokenisation</span></div>
+      <div class="entry-meta">wsj.com</div>
+    </div>
+    <div class="entry-notes"><p>纽约证券交易所（NYSE）与Securitize于2026年3月24日签署谅解备忘录，正式确立合作关系。Securitize将担任该平台首家数字转让代理（Transfer Agent），负责为上市公司或ETF发行人铸造区块链原生代币化证券，并作为主要设计伙伴，共同制定数字转让代理程序的标准。该程序涵盖监管合规、运营流程及技术架构，以支持发行人赞助的代币化证券在NYSE关联的数字交易平台上实现链上结算。</p>
+<p>该合作的核心在于构建一个独立的数字交易平台，利用NYSE成熟的Pillar撮合引擎，并集成区块链后交易系统。该平台拟实现24/7全天候交易、即时T+0链上结算、稳定币融资支持，以及按美元金额进行的碎股交易，同时兼容传统证券的代币化版本与原生数字证券。Securitize Markets还将作为经纪商参与市场结构开发，确保机构级基础设施的稳健性与可扩展性。</p>
+<div class="callout">想不到NYSE比Nasdaq还要前卫，直接绕过DTC。Nasdaq于2026年3月18日获SEC批准实行代币化证券试点，其方案依托现有统一订单簿，仍通过DTC中央清算系统维持T+1结算周期，虽可较早上线高流动性股票及主要指数ETF的代币化交易，但未融入24/7即时结算等突破性机制。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>24</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://x.com/HashKeyGroup/status/2036365373285765485">Hong Kong’s first regulated silver-backed RWA token is supported on HashKey Chain for on-chain issuance and operation.</a></div>
+      <div class="entry-tags"><span class="tag">RWA</span><span class="tag">HK</span></div>
+      <div class="entry-meta">x.com</div>
+    </div>
+    <div class="entry-notes"><p>2026年3月24日，Timeless Resources Holdings Limited（8028.HK）及其子公司Silver Times Limited与Eddid Securities and Futures Limited签订配售协议，正式推出Silver Tokens——香港首个受监管的银RWA产品。该代币每枚对应1金衡盎司.9999纯度物理白银，实物银存放在独立第三方机构级金库。产品仅限专业投资者认购，通过HashKey Chain（以太坊Layer-2）进行链上发行。</p>
+<p>发行采用CIS/信托结构：物理白银的所有权不可撤销地转移至信托，由一家持有香港信托及公司服务提供者牌照（TCSP）的注册信托公司担任受托人（Trustee）；实物银则由独立第三方托管人实际保管。Timeless/Silver Times负责提供和管理实物银；Eddid Securities（SFC持Type 1牌照，含虚拟资产交易权限）担任项目协调人和配售代理，负责合规分销和面向专业投资者的市场准入；HashKey Chain通过HashKey CaaS提供技术支持，包括智能合约开发、链上铸造、转移和记录。</p>
+<p>认购主要通过Eddid渠道以法币（HKD/USD）或合规稳定币（如USDT）完成；认购后代币可在HashKey Exchange的专业/机构部分进行CLOB或OTC二级交易，采用即时DVP结算。目前交易对尚未在公开界面上线，流动性主要依赖Eddid和HashKey的机构匹配；报价和结算大概率以USD或USDT进行（香港本地稳定币尚未发牌）。</p>
+<div class="callout">评价：这个香港银RWA试点面临严重的<strong>冷启动问题</strong>，传统机构几乎没有参与动力——他们已有成熟、低成本的银期货、ETF（如SLV）或实物渠道，操作更简单、规模更大、退出更灵活。这个产品上限仅4万盎司（以当前银价约68美元/盎司计算，总规模约<strong>270万美元</strong>左右），MOU早在2025年8月就已签订，市场早已失去新鲜感，加上只限专业投资者、HashKey Chain用户基数小，导致没人先买、没人先卖、流动性为零，形成恶性循环。认购大概率仅限于少数关系户或合规示范的小额订单，很难突破启动门槛。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>24</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://wallstreetcn.com/articles/3768218">1.3%！日本2月CPI连续四个月下滑，创近4年新低</a></div>
+      <div class="entry-tags"><span class="tag">Japan</span><span class="tag">Economy</span></div>
+      <div class="entry-meta">wallstreetcn.com</div>
+    </div>
+    <div class="entry-notes"><p>日本2月CPI数据于2026年3月23日由总务省统计局发布：全国综合CPI同比上涨1.3%（前值1.5%，创近四年新低），核心CPI（剔除生鲜食品）同比上涨1.6%（前值2.0%，低于市场预期1.7%），为2022年3月以来首次低于日本央行2%目标。能源价格因政府补贴延续而大幅下跌，食品涨幅收窄，同时高基数效应共同导致整体通胀放缓；但剔除生鲜食品和能源的“核心核心CPI”仍维持在较高水平，显示基础物价压力并未完全消失。</p>
+<p>日本央行总体政策仍致力于实现可持续的2%通胀目标，以摆脱长期通缩阴影并伴随工资增长形成良性循环。植田和男行长强调，当前通胀暂时回落属于预期内现象，不会改变渐进式货币政策正常化方向；若经济和物价预测得以实现，央行将继续适当提高利率，同时密切关注汇率、工资谈判结果及外部冲击的影响，避免过快紧缩对经济增长造成负面压力。</p>
+<p>伊朗冲突（2月28日爆发）在2月CPI中未有体现；但从3月起，随着霍尔木兹海峡供应担忧推高国际原油价格，日本汽油零售价已创纪录新高，能源成本将通过滞后机制逐步推升CPI，分析师预计短期可能额外贡献0.3-0.7个百分点，形成成本推动型通胀。然而，这种外生冲击也可能恶化贸易条件、抑制消费和投资，带来滞胀风险。</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>24</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.ft.com/content/f9f0980b-385d-4ad2-b242-3b89666282a5?syn-25a6b1a6=1">Iran contradicts Donald Trump and says no direct talks to end war</a></div>
+      <div class="entry-tags"><span class="tag">Iran</span><span class="tag">TACO</span></div>
+      <div class="entry-meta">ft.com</div>
+    </div>
+    <div class="entry-notes"><p>2026年3月23日，美国总统特朗普在Truth Social上发文，宣布因与伊朗进行了“非常良好且富有成效的对话”，决定将原定的48小时最后通牒延长五天。他称双方就中东敌对状态的“全面彻底解决”有重大共识，并指示国防部暂停对伊朗发电厂和能源基础设施的所有军事打击，谈判将持续一周。此举被视为给外交提供喘息空间。</p>
+<p>媒体端迅速呈现美伊信息博弈：特朗普强调对话“深入、详细且建设性”，试图塑造积极外交形象并缓解市场压力；而伊朗官方和国有媒体立即强烈否认，称“没有任何对话发生”，指责特朗普的说法是“假新闻”，目的是操纵能源价格、为退缩找借口。</p>
+<p>尽管双方信号严重冲突，但特朗普的宣布至少带来了实际的缓和，为避免立即军事升级提供了窗口，市场对此释放了明显的缓解情绪：道琼斯指数上涨约600-1000点（超1.3%），标普500和纳斯达克均涨超1%；油价暴跌，布伦特原油一度下跌约10-14%至100美元下方，美国WTI原油跌至88-90美元附近，反映市场对霍尔木兹海峡供应中断风险的显著缓解预期；航空、旅游等板块领涨，能源股则承压，欧洲和亚洲部分市场也出现反弹。</p>
+<p>事件后，内幕交易嫌疑迅速浮现：公告发布前约15分钟，S&amp;P 500期货出现异常买入、原油期货出现大量卖出，交易量突增且时机精准，部分估计涉及数亿美元仓位。社交媒体和评论人士质疑是否存在提前获知信息的人士或机构获利，此前冲突中预测市场也曾出现类似可疑投注，引发监管关注，但目前尚未有正式调查结果或确凿证据。</p></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>23</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>23</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-23/japan-s-fx-chief-says-govt-will-take-all-possible-steps-any-time">Japan’s FX Head Says Government Can Take Steps On All Fronts</a></div>
+      <div class="entry-tags"><span class="tag">Japan</span><span class="tag">Yen</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>日本最高外汇官员、财务省国际事务副大臣Atsushi Mimura于3月23日明确表态：政府随时准备“采取一切可能措施”应对外汇市场的波动。他指出，一些市场参与者认为原油期货的投机活动正外溢至外汇市场，并强调鉴于汇率变动对民众生活和经济的重大影响，政府将“随时在所有层面”做出回应。这番强硬警告针对当前日元持续承压的局面，属于典型的口头干预，旨在威慑投机势力并稳定市场预期。</p>
+<p>日元走弱的背景源于多重结构性与外部因素叠加。中东地缘紧张局势持续升级，推动油价飙升并强化美元避险需求；美日利差依然显著（美联储相对鹰派立场 vs. 日银渐进式正常化），持续支撑套利交易；日本经常账户盈余趋于缩减、人口老龄化等长期结构性压力进一步削弱日元基本面。截至3月23日，USD/JPY现货汇率徘徊在159.40–159.80区间，已逼近160心理关口，创近期高位。</p>
+<p>日本外汇储备充足（约1.41万亿美元），具备足够干预弹药，但当前贬值更多受基本面及地缘驱动，单纯口头警告或小规模干预难以逆转趋势。历史上类似水平（如2022年）干预仅带来短暂反弹，若无日银实质加息配合，效果难持久。市场对反复“放话”已显疲态，若日元加速突破160并出现无序波动，实际干预概率将大幅上升，否则贬值压力或延续。</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>23</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://x.com/KobeissiLetter/status/2035873209900503318">Japan&#x27;s stock market falls over -4% on the day as the energy crisis in Asia intensifies</a></div>
+      <div class="entry-tags"><span class="tag">Japan</span><span class="tag">Iran</span><span class="tag">Market</span></div>
+      <div class="entry-meta">x.com</div>
+    </div>
+    <div class="entry-notes"><p>日本股市（以日经225指数为主）在2026年3月出现大幅抛售，直接触发因素是特朗普于3月22日晚通过Truth Social发布的48小时最后通牒：要求伊朗在48小时内（至3月24日纽约时间晚间）完全、无威胁地重新开放霍尔木兹海峡，否则美国将“击毁并彻底摧毁”伊朗各大发电厂，从最大的开始。这一威胁加剧中东冲突（美以对伊战争已进入第四周），霍尔木兹海峡因伊朗封锁基本关闭，全球石油供应中断，油价飙升至110-115美元/桶区间，进一步推高输入型通胀和全球增长担忧。日本作为石油高度依赖进口国，投资者加速抛售风险资产，尤其是科技、金融和出口股。</p>
+<p>伊朗冲突升级后，日经225从2月底近59,332点历史高位快速回落。3月初已现明显下跌，3月9日单日暴跌5.2%（盘中超7%），进入技术性回调（较峰值跌超10%）。3月中旬波动持续，至3月19日收于约53,373点；3月23日受ultimatum直接冲击，开盘即重挫，盘中一度跌超5%，科技（如东京电子、Advantest）和银行股领跌，整体市场风险厌恶情绪主导。
+
+</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>23</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-23/chinese-pig-prices-hit-15-year-low-as-war-costs-worsen-margins">Chinese Pig Prices Hit 15-Year Low as War Costs Worsen Margins</a></div>
+      <div class="entry-tags"><span class="tag">China</span><span class="tag">Economy</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>截至2026年3月下旬，中国猪肉价格持续低位运行，全国生猪（外三元）均价约10.2-10.4元/公斤（部分数据如3月23日10.26元/公斤，微涨0.02元但整体偏弱），猪肉批发价约22-23元/公斤。3月以来价格连续多周环比下降（如第2周生猪均价11.38元/公斤，环比跌4.3%，猪肉22.48元/公斤跌2.4%），同比大幅下跌超25%-30%，创近7年低点，主要因供给过剩（出栏量大、体重高）和节后需求淡季叠加，养殖端深度亏损（猪粮比约4.3:1，远低于盈亏线）。</p>
+<p>当前中国经济面临结构性通缩压力，猪肉作为CPI重要组成部分（权重约1.9%），其大幅下跌直接拖累食品项和整体物价。2026年2月CPI同比涨1.3%（春节效应短暂拉动），但猪肉同比降8.6%，畜肉类降2.7%，对CPI负贡献明显；核心CPI仅1.8%，显示内需修复脆弱。PPI持续负增长，猪肉低迷放大食品通缩风险，限制通胀中枢回升，整体通缩担忧犹存，尽管春节后CPI短暂反弹，但猪价弱势持续压制温和修复空间。</p>
+<p>为缓解供给压力，政府措施持续加码：农业农村部3月召集头部猪企会议，推动能繁母猪进一步降至3650万头左右（较2025年底3961万头减约7.8%），建立年度生产备案制、严禁二次育肥、控制出栏体重等“硬约束”，鼓励高成本产能出清。</p>
+<p>预计短期（3-5月）猪价偏弱震荡，可能探底9-10元区间，通缩压力延续；中长期若去化有效叠加下半年季节需求回暖（如中秋、国庆），猪价有望温和反弹（机构预计全年均价13元左右，前低后高），猪肉对CPI负拉动转为弱支撑，助力通胀从近零水平升至0.6%左右，行业进入“持久战”后逐步回归合理区间。
+
+</p></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>22</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>22</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-22/skorea-s-lee-nominates-bis-official-shin-as-new-bok-governor">South Korea Names BIS Veteran as New Central Bank Governor</a></div>
+      <div class="entry-tags"><span class="tag">Central Bank</span><span class="tag">Korea</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>韩国总统李在明于2026年3月22日正式提名 BIS 货币与经济部门主管<strong>申铉松</strong>（Hyun Song Shin）出任韩国银行新行长，接替现任行长李昌镛（Rhee Chang-yong），后者任期将于2026年4月20日结束。这一提名立即生效，申铉松将从即日起卸任BIS职务。总统府强调，申铉松具备深厚的国际金融和宏观经济专长，是在当前全球不确定性加剧背景下，能有效平衡物价稳定、经济增长与金融稳定的理想人选。提名需经国会听证会审议并通过后正式任命，通常耗时约一个月。</p>
+<p>当前韩国经济面临多重挑战：2025年经济增长放缓至约1.0%，2026年预计反弹至1.8%-2.0%左右，主要得益于半导体出口强劲和AI需求拉动，但国内需求疲弱、非IT部门复苏不均，以及中东等地缘政治风险推升能源价格和市场波动，导致通胀压力隐现（预计2026年CPI接近2%目标）。韩元汇率波动、首尔房价持续上涨（虽增速放缓）以及家庭债务高企，进一步制约货币政策空间。央行基准利率维持在2.5%，市场预期短期内保持观望，强调防范金融稳定风险与避免过度宽松引发借贷反弹。</p>
+<div class="callout">我读过申铉松的很多文章，受益匪浅。他在当代央行官员中学术影响力极为突出，是少数仍保持高产输出的“学者型”中央银行家。代表作有的全球博弈框架（AER 1998）、公共信息社会价值理论（AER 2002）、以及杠杆周期与流动性研究（2010年起多篇），累计引用超过1.7万次，直接塑造了现代金融稳定、风险承担渠道和宏观审慎政策的核心话语。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>22</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.ft.com/content/6e972cbf-c8d5-420f-8f7c-9ae26a8c07fe">Chinese IPOs in US falter amid scrutiny of manipulation schemes</a></div>
+      <div class="entry-tags"><span class="tag">US-China</span><span class="tag">IPO</span><span class="tag">Regulation</span></div>
+      <div class="entry-meta">ft.com</div>
+    </div>
+    <div class="entry-notes"><p>美国国会中国问题特别委员会于3月初向三家小型承销商（D. Boral Capital、Dominari Securities、Revere Securities）发出调查函，要求提供其自2020年以来承销中国公司IPO的详细信息，指控这些承销商（有意或因控制不力）助长了“ramp-and-dump”（拉高出货）操纵方案。这些方案涉及中国壳公司通过协调交易和推广快速推高股价，随后崩盘，导致美国散户损失惨重。据报道，自2023年以来此类方案已抹去约160亿美元美国投资者市值，FBI相关投诉激增300%。美方视此为中国系统性针对美国投资者的“袭击”，并结合VIE结构（美国投资者无实际所有权）、国家安全担忧及审计问题，推动更严格监管，如纳斯达克拟提高IPO门槛、加快可疑公司退市。</p>
+<p>中国证监会对美方指控的操纵行为表示，这些属于美国监管范畴，应由美方严格处理，同时中方自身也在加强海外上市监管，以打击低质量和欺诈性发行，维护中国企业国际形象。CSRC强调支持合规企业赴港或海外融资，但近期对部分“红筹”结构（境外注册、中国内地资产公司发出指导，要求其在上市前改回内地注册地（转为H股等），以提升透明度、降低合规风险并加强对上市募集资金使用的监督。</p>
+<div class="callout">这一事件本质上是中美金融脱钩的又一体现，美方举措更多出于保护本土投资者和地缘政治考量，带有明显的针对性（甚至将小盘操纵上升到“中共系统性攻击”高度）。中方则借机加速“内循环”和“可控”融资渠道转向，长远有助于减少对美依赖、提升资本安全和监管主动权。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>22</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-21/fed-s-powell-lauds-volcker-record-in-face-of-political-pressure">Fed’s Powell Lauds Volcker Record in Face of Political Pressure</a></div>
+      <div class="entry-tags"><span class="tag">Fed</span><span class="tag">Central Bank</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>Federal Reserve Chair Jerome Powell于2026年3月21日在美国公共行政学会年度会议上，通过预录视频接受了以Paul Volcker命名的公共诚信奖。在讲话中，他高度赞扬了Volcker在上世纪80年代对抗双位数通胀时的勇气与诚信，尽管面临巨大政治压力和引发严重衰退，他仍坚持大幅加息以恢复价格稳定。Powell强调“独立性和诚信密不可分”，并暗示这也是他对当前政治压力的回应——特朗普政府多次公开要求美联储大幅降息，并通过威胁罢免Powell及司法部调查美联储总部翻新等方式施压。</p>
+<p>当前通胀背景与Volcker时代高度相似的是，两次事件均由地缘政治引发的油价冲击作为重要触发因素。Volcker时期，1973年和1979年的中东石油危机导致油价暴涨，推动通胀失控并形成滞胀局面，迫使美联储采取激进紧缩政策。当前2026年，由于伊朗战争扰乱霍尔木兹海峡供应，布伦特原油价格已飙升至100-110美元/桶以上，汽油价格显著上涨。</p>
+<div class="callout">对潜在紧缩的暗示预警</div></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>21</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>21</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.ft.com/content/88161509-efe4-4b7b-8465-d66645b445d0?syn-25a6b1a6=1">Elon Musk defrauded Twitter investors during buyout, jury finds</a></div>
+      <div class="entry-tags"><span class="tag">Anecdote</span><span class="tag">Legal</span></div>
+      <div class="entry-meta">ft.com</div>
+    </div>
+    <div class="entry-notes"><p>2026年3月20日，旧金山联邦法院陪审团裁决：埃隆·马斯克在2022年收购Twitter（现X）过程中，对投资者构成误导责任。具体而言，他对两条推文负有责任（包括2022年5月13日那条称交易“暂时搁置”等待更多机器人数据推文），这些虚假或误导性声明故意压低了Twitter股价。但陪审团同时认定，马斯克并未实施有预谋的“欺诈方案”，也未对播客上的其他声明负责。该案为集体诉讼，损害赔偿阶段尚未完成，潜在金额可能达数十亿美元，马斯克方面已表示将上诉。</p>
+<p>2022年4月，马斯克同意以440亿美元（每股54.20美元）现金收购Twitter，并签署具有法律约束力的合并协议。随后马斯克表现出买家懊悔（buyer&#x27;s remorse），以平台假账户（bots）比例远高于Twitter披露的5%为由，试图重新谈判或退出。5月13日他发推称交易“暂时搁置”，导致股价暴跌近10%。Twitter随后在特拉华法院起诉强制履约，马斯克一度败诉，最终于2022年10月仍按原价完成收购。2022年底，Twitter股东提起集体诉讼，指控马斯克通过公开声明人为操纵股价损害投资者利益。2026年3月审判结束，陪审团部分支持原告。</p>
+<p>尽管从合同法角度看，“搁置”声明在法律上不可能单方面实现（协议不允许买方随意暂停，且有10亿美元反向终止费作为退出代价），投资者仍出现恐慌抛售，主要原因在于：1. 马斯克公开表达悔意并制造不确定性，市场视其为强烈退出/压价信号；2. 即使最终法院可强制执行，漫长诉讼、融资成本、机会损失等实际风险巨大；3. 并购套利基金（arbs）大量持有Twitter股票押注54.20美元到手，一旦感知交易破裂风险上升，他们立即抛售引发连锁反应；4. 马斯克的社交媒体影响力极大，其言论常被市场视为“可信内部信息”，先恐慌后求证。结果，5月13日当天股价崩盘，deal spread扩大，投资者宁可先卖出止损，也不愿赌法律最终胜利。
+
+</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>21</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.ft.com/content/3443dee2-25ff-4a09-b93a-00e3370af48a?syn-25a6b1a6=1">Flagship Blackstone credit fund posts first monthly loss since 2022</a></div>
+      <div class="entry-tags"><span class="tag">Private Credit</span></div>
+      <div class="entry-meta">ft.com</div>
+    </div>
+    <div class="entry-notes"><p>Blackstone&#x27;s flagship private credit fund, BCRED, recorded its first monthly loss since September 2022 in February 2026, posting a total return of -0.4%. This ended a prolonged streak of positive performance (with roughly 8% return in 2025 overall). The decline was mainly driven by widening credit spreads in both public and private markets, which pressured asset valuations, and unrealized markdowns on a select number of individual loans in the portfolio. Among the cited examples, the customer service software firm Medallia saw its valuation written down due to execution issues and management changes (rather than direct AI disruption). This reflected broader weakness in the private credit and leveraged loan sector, where the Morningstar LSTA U.S. Leveraged Loan Index had been modestly negative (around -0.37% over the prior three months), amid margin compression on borrowers, rising credit quality concerns, and stresses in software exposures (about 25% of BCRED’s portfolio). </p>
+<p>Despite the loss, Blackstone noted that BCRED still outperformed public leveraged loan benchmarks by approximately 40 basis points in February and maintained strong long-term results (9.5% annualized since inception for Class I shares). However, the event heightened investor concerns over liquidity, transparency, and valuations, compounding significant redemption pressures in Q1 2026 (net outflows of $1.7 billion after gross withdrawals of about $3.7 billion).
+
+</p></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>20</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>20</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.marketwatch.com/story/super-micro-cofounder-engaged-in-backdoor-scheme-to-divert-nvidia-chips-to-china-u-s-government-says-5efbea7a?g=bbc7ed4d-78c7-4336-9716-9c60cf8db8f9&amp;link=sfmw_tw&amp;mod=mw_rss_bulletins">Super Micro co-founder engaged in backdoor scheme to divert Nvidia chips to China, U.S. government says</a></div>
+      <div class="entry-tags"><span class="tag">AI</span><span class="tag">Stock</span><span class="tag">Geopolitics</span></div>
+      <div class="entry-meta">marketwatch.com</div>
+    </div>
+    <div class="entry-notes"><p>美国检察官于2026年3月19日解封起诉书，指控Super Micro Computer（SMCI）联合创始人兼高级副总裁Wally Liaw（Yih-Shyan Liaw）、台湾销售经理Ruei-Tsang Chang以及承包商Ting-Wei Sun三人合谋违反出口管制法，自2024年起通过伪造文件、假服务器伪装、序列号更换和转运等方式，将价值超过25亿美元的含受限Nvidia高级AI芯片的服务器非法出口至中国。Liaw和Sun已被逮捕，Chang仍为在逃人员；公司本身未被列为被告，并迅速将涉案员工置于行政休假、终止承包商合同，并表示全力配合调查。</p>
+<p>Super Micro Computer是一家成立于1993年的美国服务器和存储解决方案供应商，总部位于加州圣何塞，以模块化、高性能AI服务器闻名，是Nvidia重要合作伙伴，受益于AI数据中心需求爆发。公司2025财年营收约220亿美元，并曾给出2026财年至少400亿美元的激进指引，但近年来股价高度波动，受会计争议、毛利率压力和地缘政治风险影响，已从2024年高点大幅回落。</p>
+<p>受此指控新闻冲击，SMCI股价在3月19日常规交易收于30.79美元（日内微涨1.45%），但盘后交易大幅下跌约11-14%（部分报价至26.75-27.20美元区间），抹去数十亿美元市值。</p>
+<div class="callout">涉嫌走私的 25 亿美元销售额规模巨大、占比显著（年度5%-10%），根本不可能被忽略或完全瞒过公司，而“没发现”这件事本身就是最严重的问题，无论解释成内部控制无能还是高层因厚利故意视而不见，都暴露出公司治理和合规的重大缺陷，对信誉和未来发展构成实质性威胁。继续看跌。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>20</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.nbcnews.com/world/asia/iran-war-trump-japan-prime-minister-takaichi-white-house-rcna264247">Japanese leader faces a &#x27;very difficult&#x27; meeting with Trump as he presses for help with Iran</a></div>
+      <div class="entry-tags"><span class="tag">US</span><span class="tag">Japan</span></div>
+      <div class="entry-meta">nbcnews.com</div>
+    </div>
+    <div class="entry-notes"><p>美日领导人于2026年3月19日在白宫举行首脑会晤，原计划聚焦强化同盟、经济合作、导弹防御以及印太战略协调（。然而，由于美以对伊朗发动战争引发中东危机，议题被中东局势严重干扰。特朗普施压日本加大贡献，包括最初要求派舰护航（后撤回），并以珍珠港历史比喻“惊喜攻击”回应未提前通报的质疑。高市支持美国缓和努力、强调海峡航行自由，但回避国际法评价。会晤成果包括公布第二批约10万亿日元对美投融资项目（SMR核电、天然气等）、扩大情报共享与导弹合作、确认同盟进入“新黄金时代”，但整体氛围紧张，被形容为“非常困难”。</p>
+<p>美日同盟是亚太地区最坚固的双边军事伙伴关系，基于1960年《日美安保条约》，美国提供核保护伞与驻日美军（约5.4万人），日本提供基地与经费负担。特朗普第二任期强调“负担分担”，要求盟友加大防卫支出与贡献，尤其在中东能源危机下敦促日本参与全球安全。高市政府延续支持美国印太战略，同时推动日本防卫能力提升（如导弹共同生产、加入“金穹”倡议）。同盟韧性强，但暴露张力：日本避免卷入中东军事行动，同时通过经济安保合作（如稀土开发）维持稳定，双方确认深化在经济、安全领域的协作，以应对中国、朝鲜等挑战。</p>
+<p>美日贸易长期不对称，美国对日存在巨额逆差（主要汽车、电子产品），特朗普视之为“不公平”，通过关税威胁（最初25-27.5%，后谈判降至15%基准）迫使日本承诺5500亿美元对美直接投资（FDI），作为关税减免交换。这些投资聚焦美国战略产业（能源、半导体、关键矿产、造船、AI），旨在创造就业、重建供应链、缩小逆差。第二批项目进一步强化能源合作，应对伊朗战争引发的能源危机，但贸易压力持续，凸显特朗普“美国优先”下盟友需为美国繁荣“买单”的逻辑。</p></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>19</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>19</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.coindesk.com/policy/2026/03/18/sec-approves-nasdaq-s-move-to-allow-tokenized-securities-trading">SEC approves Nasdaq&#x27;s move to support tokenized securities trading</a></div>
+      <div class="entry-tags"><span class="tag">Tokenisation</span><span class="tag">Regulation</span></div>
+      <div class="entry-meta">coindesk.com</div>
+    </div>
+    <div class="entry-notes"><p>SEC 于2026年3月18日批准了 Nasdaq 的规则变更提案，允许某些证券以代币化形式在纳斯达克交易所进行交易和结算。这一里程碑式决定标志着区块链技术正式融入美国主流股票市场，主要针对Russell 1000指数成分股以及跟踪S&amp;P 500或纳斯达克100等主要指数的ETF等高流动性资产。代币化证券与传统版本在同一订单簿上交易，共享相同代码、价格、执行优先级、CUSIP编号和股东权利，确保不碎片化流动性。</p>
+<p>该试点项目由 DTC 负责清算和结算，使用<em>许可型</em>分布式账本技术（DLT/区块链）记录所有权，而非完全公开的区块链网络。只有符合条件的DTC参与者（主要是大型机构投资者、经纪商和托管机构）可选择代币化结算方式，通过在订单中添加特定标记来触发；不符合条件或出现问题时，将自动回退到传统簿记结算方式。结算周期仍保持T+1，没有立即转向即时或24/7结算，旨在在维持现有投资者保护和市场规则的前提下测试区块链带来的效率提升，如更快的对账、更灵活的抵押品转移和潜在的智能合约自动化功能。</p>
+<div class="callout">等于说是给股票交易所和清算所后台的一次升级，用户和市场没有体感（交易时间和结算延迟都没有变），创新有限，但算是迈向RWA的一小步吧。期待下次突破为：公链交易 + 绕开DTC。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>19</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://x.com/KobeissiLetter/status/2034583157974950400">Gold drops below $4,700/oz and silver falls below $70/oz as rates cuts are priced out due to rising inflation and the Iran War</a></div>
+      <div class="entry-tags"><span class="tag">Gold</span><span class="tag">Silver</span></div>
+      <div class="entry-meta">x.com</div>
+    </div>
+    <div class="entry-notes"><p>2026年3月19日，黄金和白银价格出现剧烈下跌，打破了地缘冲突通常提振避险资产的传统逻辑。受伊朗战争升级影响，霍尔木兹海峡供应中断风险导致油价暴涨，全球能源成本急升并重新点燃通胀预期。市场迅速调整预期，美联储年内大幅降息的可能性大幅降低甚至转为“更高更久”的利率路径，这直接削弱了零息资产的吸引力，导致金银在战争背景下反而被大幅抛售。</p>
+<p>当日黄金价格一度跌破4700美元/盎司，进一步扩展至4550美元甚至4500美元附近，单日跌幅接近7%，较近期纪录高点累计回落近1000美元/盎司；白银跌幅更为剧烈，达13-15%，价格崩至66-70美元/盎司区间。纸面市场（期货和ETF）成交量激增，呈现典型的恐慌性抛售特征，许多此前杠杆做多的投资者被迫平仓以应对保证金追缴，形成流动性挤压式的技术性崩盘。</p>
+<div class="callout">此次大跌逻辑似为：以伊冲突升级 → 油气价/通胀冲击 → 美联储鹰派再定价 → 杠杆爆仓连锁</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>19</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.ft.com/content/3d404845-88db-46d3-877c-e4c4221223c2?syn-25a6b1a6=1">Bank of Japan postpones rate rise after Middle East war erupts</a></div>
+      <div class="entry-tags"><span class="tag">Central Bank</span></div>
+      <div class="entry-meta">ft.com</div>
+    </div>
+    <div class="entry-notes"><p>BOJ 在3月19日的货币政策会议上决定维持短期政策利率在0.75%不变，推迟了此前市场部分预期的进一步加息步伐。央行表示，由于中东局势急剧恶化，特别是伊朗冲突导致霍尔木兹海峡事实上被封锁，全球原油价格大幅飙升，带来了新的不确定性和通胀风险，因此需要密切观察事态发展后再做决定。</p>
+<p>这一决定反映出全球主要央行当前普遍陷入两难：一方面能源价格暴涨推高通胀，另一方面地缘政治不确定性又抑制经济活动。</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>19</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm">Federal Reserve issues FOMC statement</a></div>
+      <div class="entry-tags"><span class="tag">Fed</span><span class="tag">Economy</span></div>
+      <div class="entry-meta">federalreserve.gov</div>
+    </div>
+    <div class="entry-notes"><p>此次FOMC（2026年3月会议）主要要点总结如下：</p>
+<p>1. 货币政策决定</p>
+<p>维持利率不变：联邦基金利率目标区间保持在 3.5%-3.75%，这是2026年第二次连续按兵不动。</p>
+<p>2. 经济与通胀展望更新（Summary of Economic Projections）</p>
+<p>通胀上调：受伊朗冲突导致的油价飙升影响，2026年底PCE通胀预期从此前约2.4%上调至 2.7%；核心PCE（剔除食品和能源）也从2.5%上调至 2.7%。这仍远高于美联储2%的长期目标，短期内能源价格将推高整体通胀。</p>
+<p>经济增长略微上调：2026年GDP增长预期从约2.3%上调至 2.4%，显示美联储认为经济有一定韧性。</p>
+<p>失业率/就业：展望基本稳定（具体数字多维持在4.4%左右），但承认就业数据波动和潜在下行风险。</p>
+<p>利率路径（点阵图/Dot Plot）：2026年仍预计 仅1次降息，与12月预测一致；长期中性利率预期变化不大。</p>
+<p>3. 对伊朗冲突/中东局势的评估</p>
+<p>声明明确指出：“中东事态对美国经济的影响存在不确定性（uncertain）。”</p>
+<p>短期：更高能源价格将推升通胀，但对经济增长的整体影响预计有限（little impact on growth）。</p>
+<p>Powell强调：目前“为时过早”（too soon to know）判断冲击的范围、持续时间和对经济的全面影响；不会基于此立即调整政策，但将密切监测。</p>
+<p>4. Powell新闻发布会关键表态</p>
+<p>当前政策立场“适当”（appropriate），旨在推动最大就业和2%通胀目标。</p>
+<p>承认油价冲击会加剧通胀压力，但美联储优先关注通胀回落进展。</p>
+<p>若通胀未显示进一步下降迹象，可能推迟或减少降息；一些委员讨论过加息可能性，但整体仍维持温和宽松路径预期。</p>
+<p>Powell提到将留在美联储直到司法部相关调查结束。</p></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>18</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>18</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-17/meta-to-discontinue-key-metaverse-product-for-vr-headsets">Meta to Discontinue Key Metaverse Product for VR Headsets</a></div>
+      <div class="entry-tags"><span class="tag">Tech</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>Meta宣布将于2026年6月15日正式关闭Horizon Worlds在Meta Quest头显上的VR版本，此后该平台将转为移动端独占体验。从3月31日起，Horizon Worlds将从Quest商店下架，部分虚拟世界和Meta Credits、头像等周边权益也将逐步移除，用户在VR中无法再构建、发布或更新世界。</p>
+<p>这一决定是Meta对元宇宙战略的重大调整，标志着其耗资数百亿美元打造的VR社交愿景遭遇挫败。Reality Labs部门自2020年以来累计亏损超过800亿美元。公司正转向AI、智能眼镜（如Ray-Ban Meta）和移动优化，将资源从高风险VR项目中抽离。</p>
+<p>Meta股价目前约为615.68美元（3月18日收盘，下跌1.12%），2026年至今累计下跌约5-6%，但长期仍保持增长。分析师普遍给予“强力买入”评级，目标价中位数在800美元以上，认为Horizon VR关闭对股价影响有限，焦点在于广告收入和AI投资。</p>
+<div class="callout">市场和投资者基本上已经把Meta的Metaverse（尤其是VR版的Horizon Worlds）视为一个玩具项目。现在正式关掉VR版、AI+智能眼镜，市场反应是松一口气。每次Meta公布元宇宙相关业务亏损数字时，股价都没崩，反而在“亏损+强广告+未来减支/AI转向”的组合下上涨。只要核心业务健康、烧钱有边界，投资者就愿意容忍，甚至奖励及时止损。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>18</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.coindesk.com/policy/2026/03/17/u-s-sec-issues-first-ever-definitions-for-what-crypto-assets-are-securities">U.S. SEC issues first-ever definitions for what crypto assets are securities</a></div>
+      <div class="entry-tags"><span class="tag">Crypto</span><span class="tag">US</span><span class="tag">Regulation</span></div>
+      <div class="entry-meta">coindesk.com</div>
+    </div>
+    <div class="entry-notes"><p>Released jointly by the SEC and CFTC on March 17, 2026, this interpretation clarifies when crypto assets fall under federal securities law. It classifies crypto assets into five categories — digital commodities, digital collectibles, digital tools, stablecoins, and digital securities — with only the last category firmly inside securities regulation. Non-security assets can still be subject to an investment contract when issuers make explicit promises of managerial effort, but can &quot;graduate&quot; out of that status once those promises are fulfilled or abandoned. Activities like mining, staking, wrapping, and airdrops are interpreted as falling outside securities law when structured as described. The release formalizes positions that were largely consensus among crypto lawyers but gives them authoritative Commission-level weight for the first time.</p>
+<p>The interpretation effectively creates two distinct regulatory tiers for crypto. Tier 1 covers digital commodities like Bitcoin, Ether, and Solana, which trade on exchanges operating outside the SEC&#x27;s registration framework, subject only to lighter-touch CFTC oversight, FinCEN&#x27;s AML/KYC requirements, and state-level money transmission licensing. Tier 2 covers digital securities — tokenized stocks, bonds, and investment contract-subject tokens — which remain fully inside the SEC&#x27;s registration architecture with its comprehensive disclosure, surveillance, and structural requirements. The practical consequence is that the vast majority of crypto trading activity by volume sits in Tier 1, where investor protections are substantially thinner than in traditional securities markets.</p>
+<p>Current Tier 1 regulation covers three primary areas: FinCEN&#x27;s AML/KYC requirements under the Bank Secrecy Act, which oblige exchanges to verify customer identities and report suspicious transactions; state-level money transmission licensing, most stringently New York&#x27;s BitLicense, which imposes some capital and operational standards; and the CFTC&#x27;s anti-fraud and anti-manipulation authority, which allows it to pursue bad actors after the fact but provides no proactive oversight of exchange operations or market structure.</p>
+<p>Thus regulatory gap remains. There is no federal requirement for crypto exchanges to segregate customer assets from operational funds, no mandatory capital adequacy standards ensuring exchanges can meet obligations in stress scenarios, no prohibition on exchanges trading against their own customers or using customer deposits to fund affiliated trading operations, no independent custody requirements, no standardized disclosure of conflicts of interest, and no real-time surveillance regime for market manipulation beyond what exchanges voluntarily implement. In short, current regulation addresses who participants are and punishes fraud after it occurs, but does nothing to govern how exchanges are structured, capitalized, and operated. Although big players like Coinbase and Binance observe standard exchange practices for reputational reasons post-FTX, such standards are still voluntary and provide no iron-clad protection for users.</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>18</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-18/hong-kong-crypto-unicorn-redotpay-churns-executives-in-ipo-drive">Hong Kong Crypto Unicorn RedotPay Churns Executives in IPO Drive</a></div>
+      <div class="entry-tags"><span class="tag">HK</span><span class="tag">Crypto</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>RedotPay正在寻求新一轮高达1.5亿美元的融资，此轮融资距其2025年12月的Series B仅过去三个多月。该公司2025年已累计募资1.94亿美元（包括3月4000万美元Series A、9月4700万美元战略轮及12月1.07亿美元Series B），并聘请摩根大通、高盛和Jefferies等投行，计划推动潜在的美国IPO，目标募资超10亿美元、估值超40亿美元。</p>
+<p>RedotPay成立于2023年4月，是香港稳定币支付初创公司，提供稳定币关联的支付卡、多币种钱包和跨境支付服务，已服务全球超100个市场、超过600万注册用户，年化支付量超100亿美元，年化收入超1.5亿美元并实现盈利。投资者包括Pantera Capital、Circle Ventures、Goodwater Capital、Coinbase Ventures、Galaxy Ventures等知名机构，2025年9月通过战略轮晋升独角兽。</p>
+<p>尽管面临高管离职（包括CFO和合规负责人）及创始人大陆关联引发的地缘政治敏感性，RedotPay快速成长与IPO冲刺仍凸显香港作为稳定币与加密支付枢纽的活力。这一案例预示香港crypto生态将在监管友好政策、区块链基础设施与传统金融桥梁建设中持续受益，但中美监管差异和合规压力或将成为未来企业上市与扩张的关键挑战，推动行业向更成熟、专业化方向演进。</p>
+<div class="callout">RedotPay 的本质是一个稳定币支持的预付卡发行方。 用户必须先将 USDT、USDC 等稳定币或其他加密资产加载到 Funding Account（资金账户），RedotPay 将其池化托管；消费时，后台实时将等值稳定币转换为当地法币，通过标准 Visa 网络完成授权、清算与结算，让商户收到普通法币。这一模式的关键在于拥有足够深度且全球分布的法币/稳定币流动性支持，本质上需要强大的做市商、OTC 交易对手和本地银行/支付伙伴网络。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>18</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-17/china-firms-ramp-up-derivatives-hedging-to-record-as-yuan-surges">China Firms Ramp Up Derivatives Hedging to Record as Yuan Surges</a></div>
+      <div class="entry-tags"><span class="tag">China</span><span class="tag">FX</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>中国出口商为对冲人民币持续升值带来的美元收入贬值风险，大幅增加外汇衍生品套保力度，通过远期合约大量卖出美元/买入人民币（即囤积CNY多头）。数据显示2025年有1409家上市公司披露套保举措（同比增13.5%），1月净卖出外汇远期创纪录39亿美元，2月末未到期远期结算合约余额达1070亿美元历史新高，这种集中押注进一步强化了人民币升值压力，形成正反馈循环。</p>
+<p>自2025年底以来人民币对美元显著走强，2025年全年升值约4.4%（2020年以来最大年度涨幅），2026年初再升约2%，一度逼近或突破近三年高位（如在岸离岸汇率接近6.83-6.87区间），主要受强劲出口表现、美元整体偏弱、企业加速结汇以及央行中间价连续偏强引导驱动，但也引发出口企业利润承压。</p>
+<p>市场对人民币单边升值预期升温，套保需求可能持续高位，但PBOC已于2月底宣布自3月2日起将远期售汇业务外汇风险准备金率从20%下调至0，以鼓励美元买入、平衡外汇供需、缓解升值过快压力；分析师普遍认为人民币将维持在合理均衡水平双向波动，短期升值节奏或放缓，长期仍面临出口韧性、地缘波动及政策逆周期调节等不确定性，拥挤交易也增加潜在反转风险。</p></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>17</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>17</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.coindesk.com/business/2026/03/17/mastercard-agrees-to-purchase-bvnk-for-up-to-usd1-8-billion">Mastercard agrees to buy stablecoin platform BVNK for up to $1.8 billion</a></div>
+      <div class="entry-tags"><span class="tag">Stablecoin</span></div>
+      <div class="entry-meta">coindesk.com</div>
+    </div>
+    <div class="entry-notes"><p>Mastercard announced today (March 17, 2026) a definitive agreement to acquire London-based stablecoin infrastructure firm BVNK for up to $1.8 billion, including $300 million in performance-based contingent payments. The deal, expected to close before the end of 2026 subject to regulatory approvals, marks Mastercard’s largest crypto-related acquisition and follows earlier 2025 bidding interest from both Mastercard and Coinbase. BVNK, founded in 2021, holds over 25 regulatory licenses and has processed tens of billions in annual payment volume.</p>
+<div class="callout">简单来说，稳定币全球支付能够做到高效的核心原因是：稳定币/法币找换店（Liquidity Providers）取代了中间行（Correspondent Banks）。原来一个支付指令需要在多家银行停留，现在只需要P2P钱包转账+找换就可以完成了。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>17</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://x.com/KobeissiLetter/status/2033911962493493287">The top U.S. counterterrorism official, Joseph Kent, has resigned in &quot;protest&quot; of the Iran war</a></div>
+      <div class="entry-tags"><span class="tag">US</span><span class="tag">Iran</span></div>
+      <div class="entry-meta">x.com</div>
+    </div>
+    <div class="entry-notes"><p>Joe Kent resigned today as Director of the National Counterterrorism Center (NCTC), effective immediately. In a widely circulated X post, he stated he could not in good conscience support the ongoing US war in Iran, claiming it posed no imminent threat to America and was launched due to pressure from Israel and its American lobby. The announcement has gone viral, sparking intense debate between those hailing it as principled dissent and critics arguing it undermines efforts against a decades-long state sponsor of terrorism targeting Americans.</p>
+<p>Politically, the resignation represents a high-profile <em>fracture in the administration</em>, amplifying anti-interventionist voices, fueling accusations of foreign influence, and eroding unity at a time of escalation risks, oil market volatility, and domestic scrutiny—potentially encouraging further dissent or congressional pressure.</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>17</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-17/china-clamps-down-on-key-route-to-hong-kong-ipos-after-deal-boom?taid=69b8e4834a803c000183add1">China Clamps Down on Key Route to Hong Kong IPOs After Boom</a></div>
+      <div class="entry-tags"><span class="tag">HK</span><span class="tag">Regulation</span><span class="tag">CSRC</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>中国监管机构正收紧对<strong>红筹股</strong>公司在香港IPO的通道，虽未全面禁止，但近期已劝阻多家拟上市企业申请，并要求它们拆除海外架构、转为中国内地注册主体后再推进。此举主要源于2026年初香港IPO市场强劲复苏（1月募资同比激增447%，前两月更接近10倍增长），监管担心上市质量参差、资本外流风险以及数据安全和监管 oversight 难度加大，旨在加强境内控制、简化合规并引导更多资本留在内地资本市场。</p>
+<p><strong>红筹股</strong>（red-chip）指主要业务、资产和收益在中国大陆，却在境外（如开曼群岛、英属维尔京群岛）注册成立控股公司、并通过股权架构持有境内实体权益的企业。其典型特征是采用红筹+VIE结构，便于早期境外融资和灵活退出，与直接以内地注册股份有限公司发行H股的“非红筹”模式形成对比。历史上，红筹架构是众多中国科技、互联网、新经济企业赴港上市的常用路径。</p>
+<p>此政策可能冷却香港IPO的部分热度，尤其对科技、AI、半导体、新能源和生物科技等依赖红筹架构的民营企业拟上市项目造成延期、重组成本增加或转向内地上市的影响，导致未来红筹占比下降、H股比例进一步上升。不过，纯H股项目和已备案的大型战略企业基本不受冲击，香港作为国际上市平台的整体复苏势头仍有望延续。</p>
+<div class="callout">Follow-up: 红筹架构的运行机制</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>17</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.reuters.com/world/asia-pacific/vietnam-firms-vie-crypto-licences-hanoi-plans-ban-overseas-trading-2026-03-17/">Vietnam firms vie for crypto licences as Hanoi plans ban on overseas trading</a></div>
+      <div class="entry-tags"><span class="tag">Crypto</span><span class="tag">Regulation</span></div>
+      <div class="entry-meta">reuters.com</div>
+    </div>
+    <div class="entry-notes"><p>越南政府于2026年1月20日起正式启动加密交易所牌照试点申请，根据财政部第96号决定和2025年5号决议，接受本地企业提交牌照申请，标志着该国从多年法律灰色地带转向正式监管框架。</p>
+<p>试点为期五年，申请门槛极高：必须是越南本土企业、最低实缴资本100万亿越南盾（约3800万美元）、外资持股上限49%，并严格遵守本地KYC、AML及VND结算要求，首批约5家平台（含银行关联方）已通过初步审查，最早本月（2026年3月）可上线运营。</p>
+<p>此举旨在将此前主要依赖Binance等海外平台的海量交易流量拉回国内可控渠道，同时计划逐步禁止或限制居民使用境外交易所，以加强资本管制、增加税收并降低风险，体现了典型的“监管追赶”与碎片化监管生态趋势。</p>
+<div class="callout">由此来看，未来加密生态将呈现监管主导的碎片化格局：各国/地区通过高门槛本地持牌交易所和严格KYC/AML要求，把法币on-ramp高度本地化，迫使大部分零售与机构资金先经受控入口上链；上链后资本虽能在区块链技术层面转移，但实际流动性将分割为“合规池”（许可化DeFi、RWA、白名单链上活动，受辖区监管、税务与资本管制约束）和“permissionless小众池”（纯去中心化、高风险选项，主要留给匿名或高风险用户），形成多轨制而非全球无摩擦自由资本流动。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>17</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.wsj.com/finance/regulation/sec-prepares-proposal-to-eliminate-quarterly-reporting-requirement-1d700bbb">SEC Prepares Proposal to Eliminate Quarterly Reporting Requirement</a></div>
+      <div class="entry-tags"><span class="tag">Regulation</span><span class="tag">US</span></div>
+      <div class="entry-meta">wsj.com</div>
+    </div>
+    <div class="entry-notes"><p>The SEC is preparing a proposal to eliminate the longstanding mandatory requirement for public companies to file quarterly earnings reports (Form 10-Q). Instead, companies would default to semi-annual reporting, with quarterly disclosures becoming optional. This aligns with practices in markets like the UK and EU, and stems from deregulatory priorities emphasized by President Trump and SEC Chairman Paul Atkins, who argue that the current system imposes excessive compliance burdens and promotes short-term thinking over long-term strategy.</p>
+<p>The change would not prohibit quarterly reporting outright—firms could continue issuing them voluntarily to meet investor, analyst, or exchange expectations. The proposal is expected to be published soon (possibly as early as April 2026), followed by a public comment period of at least 30 days and an eventual SEC vote. Discussions with major stock exchanges are underway to address any needed adjustments to listing rules.</p>
+<p>Proponents view the shift as relief that could reduce costs (especially for smaller companies), encourage innovation, and foster sustainable value creation. Critics, including some investors and transparency advocates, worry it may decrease real-time visibility, heighten uncertainty, reduce accountability, and widen information gaps—particularly for smaller stocks—while large firms are likely to maintain quarterly updates due to market pressures.</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>17</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://thehill.com/policy/energy-environment/5786309-bessent-strait-of-hormuz-oil-gas-prices-iran-conflict/">Bessent says some ships are getting through the Strait of Hormuz</a></div>
+      <div class="entry-tags"><span class="tag">Iran</span><span class="tag">Oil</span><span class="tag">Geopolitics</span></div>
+      <div class="entry-meta">thehill.com</div>
+    </div>
+    <div class="entry-notes"><p>On March 16, 2026, U.S. Treasury Secretary Scott Bessent stated during a CNBC interview that the United States is deliberately allowing Iranian oil tankers to continue transiting the Strait of Hormuz. He noted that “the Iranian ships have been getting out already, and we’ve let that happen to supply the rest of the world,” adding that the U.S. is “fine” with this for now, along with limited passages by Indian and some Chinese vessels. Bessent emphasized that more fuel ships are beginning to move through the strait and framed the policy as a pragmatic step to keep global markets supplied amid the ongoing U.S.-Israel conflict with Iran.</p>
+<div class="callout">Bessent讲得好像美国在控制霍尔木兹海峡一样，但实际上伊朗才有控制权。燃油期货虽然随应声下调，但话术解决不了供应危机。特朗普政府竭力维持自己在此次冲突中有主导权（如几次宣称已经打败伊朗）以遏制油价上涨，但实际行动没有利空油价因素。预计油价本月内会再突破100。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>17</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://finance.caixin.com/2026-03-17/102423684.html">蚂蚁收购耀才证券获批</a></div>
+      <div class="entry-tags"><span class="tag">Fintech</span><span class="tag">HK</span><span class="tag">Regulation</span><span class="tag">RWA</span></div>
+      <div class="entry-meta">finance.caixin.com</div>
+    </div>
+    <div class="entry-notes"><p>蚂蚁集团收购耀才证券金融（01428.HK）的要约已获中国有关部门批准。2026年3月15日，蚂蚁根据《企业境外投资管理办法》完成高价值非敏感投资项目的报告程序，所有主要成交条件均已达成，交易预计于2026年3月30日完成交割。耀才证券于3月16日晚公告相关进展，并于3月17日复牌。香港证监会审批早已于2025年9月完成，此次内地审批落地标志着交易最关键环节顺利通过。</p>
+<p>交易于2025年4月25日启动，蚂蚁全资子公司以每股3.28港元收购创始人叶茂林持有的约50.55%股份，总对价约28.14亿港元，并触发强制全面要约。过程中因内地报告程序及假期因素，双方曾于2025年11月修订协议，将截止日期延长至2026年3月25日，并追加按金至1.64亿港元。香港证监会批准后，市场持续关注内地发改委等部门进展，交易历时近一年，最终于2026年3月落地。</p>
+<p>要约价3.28港元较2025年4月停牌前收市价（约2.79港元）溢价约17.6%，也显著高于当时每股净资产。复牌后市场对蚂蚁入主给予更高估值预期：3月13日股价已大涨超30%-40%（最高近9.95港元），3月17日复牌后一度暴涨超60%-70%，目前在14-15港元附近震荡，远超要约价，反映投资者对蚂蚁科技协同和业务增长的乐观情绪。</p>
+<div class="callout">蚂蚁此举旨在快速获得香港多类金融牌照（证券交易、期货、资产管理、外汇等），避免自行申请的漫长审批周期，从而加速国际化与财富管理布局。其主要竞争对手是富途控股、老虎证券等科技驱动的互联网券商。未来“蚂蚁+耀才”有望借助支付宝海量用户流量、科技赋能与低佣金策略，在零售经纪、跨境理财及虚拟资产、RWA等领域与之展开直接竞争。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>17</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://wallstreetcn.com/articles/3767666">黄仁勋GTC演讲全文：推理时代到来，2027营收至少万亿美元，龙虾就是新操作系统</a></div>
+      <div class="entry-tags"><span class="tag">AI</span><span class="tag">NVDA</span></div>
+      <div class="entry-meta">wallstreetcn.com</div>
+    </div>
+    <div class="entry-notes"><p>NVIDIA GTC 2026 大会召开，重点宣布 Vera Rubin 平台 已进入全面量产，这是继 Blackwell 之后的下一代全栈 AI 计算架构。该平台由七颗芯片组成（包括 Rubin GPU、Vera CPU、BlueField-4 STX 等），采用 TSMC 3nm 工艺、HBM4 内存和 NVLink 6 互联，针对 Agentic AI（代理式 AI）和大规模推理优化，推理性能较 Blackwell Ultra 提升 3.3x~5x，Token 成本可降低至 1/10，同时 MoE 模型训练所需 GPU 数量减少至 1/4。</p>
+<p>黄仁勋强调 AI 已进入“物理 AI（Physical AI）”与“AI 工厂（AI Factories）”新时代：发布 Physical AI Data Factory Blueprint、Omniverse DSX 数字孪生参考设计，以及 Vera Rubin DSX AI Factory，用于模拟和加速机器人、自主系统与边缘智能部署；同时推出 Open Agent Toolkit 与 Build-a-Claw 体验，支持开发者快速构建自主 AI 代理。大会还宣布 NVIDIA 进军太空计算，推出适应轨道环境的 Space-1 Vera Rubin 模块。</p>
+<p>商业层面，黄仁勋预测 Blackwell 与 Vera Rubin 相关订单到 2027 年将累计达到 1 万亿美元（较此前预期翻倍），标志着 NVIDIA 从芯片供应商向 AI 全栈基础设施架构师的转型加速。大会整体围绕“推理即收入”、Token 经济与全栈协同，强化 NVIDIA 在生成式 AI、代理 AI、物理世界落地以及全球 AI 基础设施建设中的主导地位，为下一波 AI 工业革命奠定基础。</p>
+<p>keynote 结束后，NVDA 股价在 3 月 16 日（周一）收涨 1.65%，报 $183.22，成交量放大至约 2 亿股。盘中一度因黄仁勋宣布 Blackwell + Vera Rubin 相关订单到 2027 年累计达 1 万亿美元（此前市场预期约 5000 亿）而拉升近 4.8%，但随后回落，最终以温和涨幅收盘。</p>
+<div class="callout">此次 GTC 发布清晰展现 NVIDIA 正在从单纯卖芯片，逐步转向卖完整全栈解决方案（硬件+底层软件+参考架构），深度融入 AI 迭代飞轮之中。它不仅为 OpenAI、Anthropic 等模型提供商提供最优训练与推理平台，还通过 CUDA、TensorRT-LLM、Dynamo 等软件与模型架构（MoE、Speculative Decoding 等）实现前所未有的协同。与以往计算革命（如 CPU 或 GPU 早期时代）主要依赖硬件跃进不同，本轮 AI 革命的核心在于软件（算法）与硬件（包括底层优化软件）的深度合作，这种软硬一体、生态闭环的模式，让 NVIDIA 的主导地位在可预见的未来难以被撼动。</div></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>16</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>16</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.ft.com/content/4ce01938-a671-4433-83a7-dada2b3bac01">Belgian prime minister calls for EU to normalise ties with Russia</a></div>
+      <div class="entry-tags"><span class="tag">EU</span><span class="tag">Russia</span><span class="tag">Geopolitics</span></div>
+      <div class="entry-meta">ft.com</div>
+    </div>
+    <div class="entry-notes"><p>比利时首相巴特·德韦弗（Bart De Wever）在2026年3月接受《L&#x27;Echo》报纸采访时表示，欧盟通过向乌克兰提供武器和经济制裁已无法迫使俄罗斯在乌克兰战争中让步，尤其缺乏美国全力支持的情况下。他呼吁欧盟成员国授权欧盟直接与俄罗斯谈判达成协议结束冲突，同时“正常化与俄罗斯的关系”以恢复廉价能源供应，称这是“常识”。此言论引发争议，比利时外长马克西姆·普雷沃公开反对，认为现在谈正常化会显示软弱并损害欧洲团结，而主流欧盟立场仍坚持对乌克兰的支持和对俄施压。该表态凸显欧盟内部在战争持久、经济代价与能源安全间的分歧日益加剧。</p>
+<p>欧洲能源不完全依赖霍尔木兹海峡（不像亚洲那样占比极高），但高度间接受影响：全球能源市场高度互联，供给中断推高全球基准价格，欧洲已从俄罗斯转向更多LNG和中东油气后，这种脆弱性更明显。欧盟目前称短期无供应中断风险，但若海峡长期关闭，将重燃能源危机，推高通胀、影响增长，甚至迫使部分国家重新审视对俄制裁（特朗普政府可能放松对俄油禁令以填补缺口）。</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>16</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.bloomberg.com/news/articles/2026-03-16/china-reins-in-fertilizer-exports-as-war-pushes-up-global-prices">China Reins in Fertilizer Exports as War Pushes Up Global Prices</a></div>
+      <div class="entry-tags"><span class="tag">Agriculture</span><span class="tag">China</span><span class="tag">Iran</span></div>
+      <div class="entry-meta">bloomberg.com</div>
+    </div>
+    <div class="entry-notes"><p>中国对化肥出口的严格限制（尤其是磷肥在2026年8月前基本不安排出口、尿素出口配额至今尚未划拨）是长期“国内优先、余力出口”政策的延续，旨在保障春耕用肥和粮食安全，避免国内价格波动。该政策早在2025年底就已明确，与中东局势无直接因果关系，但当前伊朗冲突导致霍尔木兹海峡实质关闭、全球约1/3尿素供应中断、国际肥价暴涨20-40%，叠加效应放大了全球供应紧张，中国因此进一步强化出口管控（如提前投放国家储备、收紧外发），拒绝或谨慎回应印度等国的放宽请求，以防国内资源外流引发粮价风险。</p>
+<div class="callout">对金融市场而言，伊以冲突短期推升化肥相关股票（CF Industries、Nutrien、Mosaic等已见5-7%反弹），但放大农民投入成本（玉米亩均肥料成本预计升5%以上），可能压低谷物产量预期、推升食品通胀（分析师估算对CPI贡献0.15-0.4个百分点），并传导至下游农产品期货/食品股。</div></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>16</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.ft.com/content/1c827f40-8d0d-4c21-ad5d-3ba8a4a8def9">Donald Trump throws US-China reboot off course by saying he could delay Xi Jinping summit</a></div>
+      <div class="entry-tags"><span class="tag">US-China</span></div>
+      <div class="entry-meta">ft.com</div>
+    </div>
+    <div class="entry-notes"><p>President Donald Trump indicated he may delay his planned summit with Chinese President Xi Jinping in Beijing (scheduled for March 31–April 2, 2026), unless China helps reopen the Strait of Hormuz.</p>
+<p>In a Financial Times interview published March 16, 2026, Trump emphasized China&#x27;s heavy reliance on the strait (90% of its oil) and stated the U.S. wants clarity on Beijing&#x27;s position beforehand, noting &quot;two weeks is a long time&quot; and &quot;we may delay.&quot; This uses the summit as leverage amid efforts to form a coalition (including allies like France, Japan, South Korea, and the UK) to secure shipping routes and stabilize soaring oil prices.</p>
+<p>The comments introduce uncertainty into recent U.S.-China efforts to stabilize ties post-trade truce, with ongoing Paris talks between officials like Treasury Secretary Scott Bessent and Vice Premier He Lifeng. No delay is confirmed, but preparations continue amid broader tensions.</p>
+<p>Polymarket reaction was sharp: Odds of Trump visiting China by March 31 dropped significantly (e.g., from ~70% to 31–39% in hours after the news), with high trading volume reflecting bets on postponement rather than cancellation.</p>
+<div class="callout">特朗普的这种风格一贯如此：把不相关或半相关的议题捆绑在一起，用一件事情作为另一件事的杠杆/筹码，，目的是最大化谈判优势。这和中国外交的传统风格形成鲜明对比：北京 更倾向于“分而治之”或逐项处理，不喜欢把核心利益（如台湾、南海）与经济/能源问题混在一起捆绑，尤其当一方被视为“被动方”时。北京通常视这种捆绑为胁迫，不愿轻易让步。</div>
+<p>3月17日更新：President Trump said he requested China delay a summit with President Xi for about a month, saying it was important for him to remain in Washington to oversee the Iran war</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>16</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://wallstreetcn.com/articles/3767571">2月70城房价：一二三线城市环比降幅继续收窄</a></div>
+      <div class="entry-tags"><span class="tag">China</span><span class="tag">Real Estate</span><span class="tag">Macro</span></div>
+      <div class="entry-meta">wallstreetcn.com</div>
+    </div>
+    <div class="entry-notes"><p>国家统计局最新发布2026年2月份70个大中城市商品住宅销售价格变动情况：环比降幅继续收窄（整体约-0.28%），新建商品住宅一线城市转为持平（北京、上海涨0.2%，广州持平，深圳跌0.3%），二三线分别跌0.2%和0.3%（均收窄0.1pct）；上涨/持平城市合计增加9个至17个；同比继续下降，一线新房跌2.2%，二手房跌7.6%左右，整体仍处调整通道。</p>
+<p>2026年被视为“止跌回稳”或“底部确认”关键年，多机构预测一线及核心城市率先企稳、微涨或保值，三四线缓跌或压力大；全年销售面积/金额预计降幅收窄（中性情景下销售跌5%-6%），房价整体跌幅进一步缩小至2%-4%以内（标普偏悲观预测续跌2%-4%）；需成交量回暖、库存加速去化、居民信心修复，政策托底持续发力是关键，但分化加剧、需求修复缓慢，真正全面筑底仍需时间。</p>
+<p>从2021年峰值算起，房价累计下跌约25%-35%（一线15%-25%，二三线更深30%-50%）；2022-2025年深度调整期，环比月均跌0.3%-0.8%，同比跌幅扩至3%-10%；2026年初环比连续收窄、一线企稳迹象增强，标志最痛阶段渐过，但同比深跌、库存高位制约反弹，调整从“普跌”转向结构性分化，好房子/好城市逐步抗跌。</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>16</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.stheadline.com/daily-finance/3553131/%E4%BF%9D%E7%9B%A3%E6%93%AC%E9%87%8D%E6%96%B0%E5%AE%9A%E7%BE%A9%E5%85%A7%E5%9C%B0%E8%A8%AA%E5%AE%A2-%E5%85%8D%E6%B5%81%E5%A4%B1%E9%AB%98%E7%AB%AF%E5%AE%A2%E6%88%B6">保監擬重新定義內地訪客 免流失高端客戶</a></div>
+      <div class="entry-tags"><span class="tag">HK</span><span class="tag">Regulation</span></div>
+      <div class="entry-meta">stheadline.com</div>
+    </div>
+    <div class="entry-notes"><p>香港保險業監管局（保監局）正計劃重新定義「內地訪客」（Mainland China Visitors, MCV），以更精準區分客戶群，避免數據扭曲，並防止高端客戶流失。現行定義（自2005年起沿用）主要基於護照或證件：持有中國護照或往來港澳通行證來港的內地居民，即視為內地訪客。這導致一些已透過高才通等人才計劃來港定居、或常居海外（如加拿大、澳洲）的內地人士，仍被歸類為內地訪客，需遵守相關限制（如必須親身來港簽單）。</p>
+<p>擬議新定義重點保監局執行董事（長期業務）呂愈國表示，建議改為：手持中國護照且常居內地的人士才界定為內地訪客。經高才通等計劃來港居住的內地人士，不再視為內地訪客，歸類為本地客戶；常居海外（如持有中國護照但長期居住加拿大）的內地人士，不再歸類為內地訪客。</p>
+<p>保監局行政總監張雲正指出，新定義下，這些常居海外的高端客戶可境外簽單（無需親身飛抵香港），只需證明自己並非常居內地。這有助吸引更多資金流入香港，並彌補過去因舊定義而流失的高端客戶。「常居」定義（如居留時間、證明方式）將在正式諮詢中釐清。</p></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>15</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>15</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.reuters.com/business/energy/japan-release-oil-stocks-us-says-buy-american-2026-03-15/">Japan to release oil stocks as US says buy American</a></div>
+      <div class="entry-tags"><span class="tag">Iran</span><span class="tag">Japan</span></div>
+      <div class="entry-meta">reuters.com</div>
+    </div>
+    <div class="entry-notes"><p>日本政府于2026年3月16日起正式开始释放石油储备，总量约8000万桶，相当于日本约45天的消费量，这是自1978年建立国家石油储备制度以来规模最大的一次行动。因中东局势紧张（特别是霍尔木兹海峡受阻导致原油进口锐减），日本先行单独释放储备：先从16日起动用民间（私营部门）15天份额，随后3月下旬至4月上旬释放国家30天份额。该举措旨在防止国内石油产品供应中断、稳定市场信心，并配合国际能源署（IEA）协调的全球4亿桶释放行动，同时政府重启汽油等价格补贴，目标将全国平均汽油价控制在每升约170日元左右，以缓冲油价暴涨对民生的冲击。
+</p>
+<div class="callout">此次霍尔木兹海峡危机再度凸显日本能源战略的长期结构性脆弱性。历经1973年、1979年石油危机、福岛核事故后核电大幅退场、2022年俄乌冲突能源价格剧烈波动等多次冲击，日本始终未能摆脱对外能源的高度依赖，其根源在于地理资源禀赋的先天不足、核电重建的社会与政治阻力、可再生能源受国土条件与经济成本制约难以快速替代基载电源、地缘政治同盟框架下的外交掣肘，以及短期经济竞争力与民生稳定的优先考量。这些因素交织形成路径依赖，使得结构性改革屡屡止步于危机应对层面。</div></div>
+  </div>
+</div>
+<div class="day">
+  <div class="day-label">Mar<br>14</div>
+  
+  <div class="entry">
+    <div class="entry-date">Mar<br>14</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.ft.com/content/e4da6f70-6f68-4d95-aa7b-fef90ab90d82">US judge throws out justice department subpoenas to Federal Reserve, citing ‘thin’ evidence</a></div>
+      <div class="entry-tags"><span class="tag">Central Bank</span></div>
+      <div class="entry-meta">ft.com</div>
+    </div>
+    <div class="entry-notes"><p>美国华盛顿特区联邦地区法院首席法官詹姆斯·博斯伯格于2026年3月11日裁定（3月13日解封公布），驳回（quash）司法部向美联储发出的两份大陪审团传票。这些传票针对美联储主席杰罗姆·鲍威尔，表面上调查美联储总部大楼约25亿美元翻新项目成本超支及鲍威尔在国会证词。法官在27页意见书中指出，有“大量证据”（a mountain of evidence）显示传票的真正目的是骚扰和施压鲍威尔，要么迫使美联储大幅降息，要么促使其辞职，为更顺从的新主席让路；政府方面则“几乎零证据”（essentially zero evidence）证明鲍威尔涉嫌犯罪，调查理由“薄弱且无根据”，明显为借口（pretextual），因此传票出于不当目的，法院予以禁止执行。</p>
+<p>这是美联储独立性的一次重大法律胜利。司法部（由特朗普任命的华盛顿特区联邦检察官Jeanine Pirro领导）立即表示将上诉该裁决。此事凸显特朗普政府与鲍威尔在货币政策上的长期冲突：特朗普反复要求大幅降息，而鲍威尔坚持美联储独立性不愿屈从。尽管鲍威尔主席任期将于2026年5月15日到期（特朗普已提名Kevin Warsh接任，待参议院确认），但鲍威尔作为理事任期至2028年1月，仍可能留任影响政策。</p></div>
+  </div>
+  <div class="entry">
+    <div class="entry-date">Mar<br>14</div>
+    <div class="entry-header">
+      <div class="entry-title"><a href="https://www.wsj.com/world/middle-east/why-did-trump-order-an-attack-on-irans-kharg-island-dcfceda8">Why Did Trump Order an Attack on Iran’s Kharg Island?</a></div>
+      <div class="entry-tags"><span class="tag">Iran</span></div>
+      <div class="entry-meta">wsj.com</div>
+    </div>
+    <div class="entry-notes"><p>美国于2026年3月13日对伊朗哈尔克岛（Kharg Island）发动大规模精确空袭，这是美以对伊战争进入第三周的关键升级行动。特朗普总统在Truth Social宣布，美军中央司令部执行了“中东历史上最强大的轰炸之一”，彻底摧毁岛上所有军事目标，包括导弹储存、水雷设施、海军基地和防空系统，共打击超过90个伊朗军事目标，但刻意避开石油基础设施，以显示“克制”。</p>
+<p>哈尔克岛是伊朗石油出口的“生命线”，处理全国90%以上的原油出口（日均约170-200万桶，主要销往中国），被视为伊朗经济“皇冠上的明珠”。美国选择仅针对军事部分而非石油终端，旨在极限施压威慑伊朗停止干扰霍尔木兹海峡航行（伊朗通过布雷和无人机已严重阻碍正常船只通行），特朗普警告若伊朗继续封锁，将立即打击石油设施，可能导致全球能源供应更大中断。</p>
+<p>事件引发油价进一步飙升（布伦特原油已因战争上涨超40%），伊朗官方确认岛上石油出口和装卸作业正常进行，无石油设施受损；伊朗威胁若石油终端再遭攻击，将“无克制”反击，包括针对美国盟友（如阿联酋）的油气设施。美军增派两栖舰队，登陆占领选项被讨论，但局势高度紧张，任何误判都可能将冲突推向更广泛区域战争。</p>
+<div class="callout">局势判断：冲突目前处于美以主导的渐进式瓦解阶段，伊朗处于“生存模式”下拖延顽抗，寄望时间、油价压力及中俄外交干预迫使美方止步；尚未出现双方势均力敌的经典僵局迹象，但若伊朗进一步激化（如全面封锁海峡或大规模报复盟友），或美方突破克制直接摧毁石油设施，局势将急剧升级为更广泛的能源/区域战争。</div></div>
+  </div>
+</div>
+</body>
+</html>
