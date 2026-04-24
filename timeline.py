@@ -12,7 +12,7 @@ NOTION_TOKEN = Path("notion.txt").read_text().strip()
 DATABASE_ID = "30523fc1-7201-80b2-9f25-e140dcf1d8f8"
 NOTION_VERSION = "2022-06-28"
 BASE_URL = "https://api.notion.com/v1"
-DAYS = 14
+DAYS = 13
 
 CSS = """
 @page {
@@ -166,7 +166,10 @@ def query_database(since: str):
         body = {
             "page_size": 100,
             "filter": {"property": "Date", "date": {"on_or_after": since}},
-            "sorts": [{"property": "Date", "direction": "ascending"}],
+            "sorts": [
+                {"property": "Date", "direction": "descending"},
+                {"timestamp": "last_edited_time", "direction": "descending"},
+            ],
         }
         if cursor:
             body["start_cursor"] = cursor
@@ -256,7 +259,7 @@ def main():
     body_parts = []
     for d in sorted(grouped, reverse=True):
         entries_html = []
-        for page in grouped[d]:
+        for page in sorted(grouped[d], key=lambda p: p.get("last_edited_time", ""), reverse=True):
             title = html.escape(extract_text(page["properties"]["Title"]["title"]))
             url = page["properties"]["URL"]["url"] or ""
             source = html.escape(page["properties"]["Source"]["formula"].get("string", ""))
