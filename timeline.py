@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
-"""Fetch last 14 days from Notion Biweekly News Digest and render a timeline HTML report."""
+"""Read last 14 days from Obsidian Vault/Digests and render a timeline HTML report."""
 
 import html
-import json
+import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
-import urllib.request
+from urllib.parse import urlparse
 
-NOTION_TOKEN = Path("notion.txt").read_text().strip()
-DATABASE_ID = "30523fc1-7201-80b2-9f25-e140dcf1d8f8"
-NOTION_VERSION = "2022-06-28"
-BASE_URL = "https://api.notion.com/v1"
+VAULT_PATH = Path("/Users/fengyunlin/Documents/Obsidian Vault/Digests")
 DAYS = 13
 
 CSS = """
@@ -129,13 +126,6 @@ header .range {
 .entry-notes p:first-child {
     margin-top: 0;
 }
-.entry-notes p.note-heading {
-    font-weight: bold;
-    margin-top: 12px;
-}
-.entry-notes p.note-heading:first-child {
-    margin-top: 0;
-}
 .entry-notes .callout {
     margin-top: 8px;
     padding: 6px 10px;
@@ -145,113 +135,169 @@ header .range {
 .entry-notes .callout:first-child {
     margin-top: 0;
 }
+.entry-notes .callout p {
+    margin-top: 6px;
+}
+.entry-notes .callout p:first-child {
+    margin-top: 0;
+}
 """
 
 
-def notion_request(method, path, body=None):
-    url = BASE_URL + path
-    data = json.dumps(body).encode() if body else None
-    req = urllib.request.Request(url, data=data, method=method)
-    req.add_header("Authorization", f"Bearer {NOTION_TOKEN}")
-    req.add_header("Notion-Version", NOTION_VERSION)
-    req.add_header("Content-Type", "application/json")
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(resp.read())
+def parse_frontmatter(content):
+    """Parse YAML-style frontmatter. Returns (meta_dict, body_str)."""
+    if not content.startswith("---"):
+        return {}, content
+    end = content.find("---", 3)
+    if end == -1:
+        return {}, content
+    fm = content[3:end].strip()
+    body = content[end + 3:].strip()
+
+    meta = {}
+    current_list_key = None
+    for line in fm.split("\n"):
+        if not line.strip():
+            continue
+        if line.startswith("  - ") or line.startswith("\t- "):
+            if current_list_key:
+                meta[current_list_key].append(line.strip()[2:])
+            continue
+        if ":" in line:
+            key, _, val = line.partition(":")
+            key = key.strip()
+            val = val.strip()
+            current_list_key = None
+            if val == "":
+                meta[key] = []
+                current_list_key = key
+            else:
+                if len(val) >= 2 and ((val[0] == '"' and val[-1] == '"') or (val[0] == "'" and val[-1] == "'")):
+                    val = val[1:-1]
+                meta[key] = val
+    return meta, body
 
 
-def query_database(since: str):
-    results = []
-    cursor = None
-    while True:
-        body = {
-            "page_size": 100,
-            "filter": {"property": "Date", "date": {"on_or_after": since}},
-            "sorts": [
-                {"property": "Date", "direction": "descending"},
-                {"timestamp": "last_edited_time", "direction": "descending"},
-            ],
-        }
-        if cursor:
-            body["start_cursor"] = cursor
-        resp = notion_request("POST", f"/databases/{DATABASE_ID}/query", body)
-        results.extend(resp["results"])
-        if not resp.get("has_more"):
-            break
-        cursor = resp["next_cursor"]
-    return results
-
-
-def get_blocks(page_id: str):
-    resp = notion_request("GET", f"/blocks/{page_id}/children")
-    return resp.get("results", [])
-
-
-def extract_text(rich_text):
-    return "".join(rt["plain_text"] for rt in rich_text)
-
-
-def rich_text_to_html(rich_text):
+def inline_to_html(text):
+    """Convert inline markdown (bold, links) to HTML, escaping text portions."""
     parts = []
-    for rt in rich_text:
-        text = html.escape(rt["plain_text"])
-        a = rt["annotations"]
-        if a.get("bold"):
-            text = f"<strong>{text}</strong>"
-        if a.get("italic"):
-            text = f"<em>{text}</em>"
-        if a.get("strikethrough"):
-            text = f"<s>{text}</s>"
-        if a.get("code"):
-            text = f"<code>{text}</code>"
-        parts.append(text)
+    i = 0
+    n = len(text)
+    while i < n:
+        # Bold: **text**
+        if text[i:i+2] == "**":
+            end = text.find("**", i + 2)
+            if end != -1:
+                parts.append(f"<strong>{inline_to_html(text[i+2:end])}</strong>")
+                i = end + 2
+                continue
+        # Link: [text](url)
+        if text[i] == "[":
+            m = re.match(r"\[([^\]]+)\]\(([^)]+)\)", text[i:])
+            if m:
+                parts.append(f'<a href="{html.escape(m.group(2))}">{inline_to_html(m.group(1))}</a>')
+                i += m.end()
+                continue
+        # Collect plain text until the next special character
+        j = i + 1
+        while j < n and text[j] not in ("*", "["):
+            j += 1
+        parts.append(html.escape(text[i:j]))
+        i = j
     return "".join(parts)
 
 
-def blocks_to_html(blocks):
+def markdown_body_to_html(body):
+    """Convert a markdown body to HTML, handling paragraphs and blockquotes."""
     parts = []
-    for block in blocks:
-        btype = block["type"]
-        if btype == "callout":
-            rt = block.get("callout", {}).get("rich_text", [])
-            if not rt or not extract_text(rt).strip():
-                continue
-            inner = rich_text_to_html(rt)
+    lines = body.split("\n")
+    i = 0
+
+    while i < len(lines):
+        line = lines[i]
+
+        # Blockquote block: collect consecutive lines starting with >
+        if line.startswith(">"):
+            bq_paragraphs = []
+            current_para = []
+            while i < len(lines) and lines[i].startswith(">"):
+                bq_line = lines[i][1:].lstrip()
+                if bq_line == "":
+                    if current_para:
+                        bq_paragraphs.append(" ".join(current_para))
+                        current_para = []
+                else:
+                    current_para.append(bq_line)
+                i += 1
+            if current_para:
+                bq_paragraphs.append(" ".join(current_para))
+            inner = "".join(f"<p>{inline_to_html(p)}</p>" for p in bq_paragraphs if p)
             parts.append(f'<div class="callout">{inner}</div>')
             continue
-        rt = block.get(btype, {}).get("rich_text", [])
-        if not rt:
+
+        # Skip blank lines
+        if not line.strip():
+            i += 1
             continue
-        if not extract_text(rt).strip():
-            continue
-        all_bold = all(r["annotations"]["bold"] for r in rt)
-        inner = rich_text_to_html(rt)
-        if all_bold:
-            parts.append(f'<p class="note-heading">{inner}</p>')
-        else:
-            parts.append(f'<p>{inner}</p>')
+
+        # Regular paragraph: collect until blank line or blockquote
+        para_lines = []
+        while i < len(lines) and lines[i].strip() and not lines[i].startswith(">"):
+            para_lines.append(lines[i])
+            i += 1
+        parts.append(f"<p>{inline_to_html(' '.join(para_lines))}</p>")
+
     return "\n".join(parts)
 
 
-def format_date_label(d: str):
+def get_source(url):
+    if not url:
+        return ""
+    try:
+        domain = urlparse(url).netloc
+        return re.sub(r"^www\.", "", domain)
+    except Exception:
+        return ""
+
+
+def format_date_label(d):
     y, m, day = map(int, d.split("-"))
     return date(y, m, day).strftime("%b<br>%-d")
+
+
+def load_entries(since):
+    entries = []
+    for path in VAULT_PATH.glob("*.md"):
+        content = path.read_text(encoding="utf-8")
+        meta, body = parse_frontmatter(content)
+        entry_date = meta.get("date", "").strip("\"'")
+        if not entry_date or entry_date < since:
+            continue
+        tags = meta.get("tags", [])
+        if not isinstance(tags, list):
+            tags = [tags] if tags else []
+        entries.append({
+            "title": path.stem,
+            "date": entry_date,
+            "url": meta.get("url", ""),
+            "tags": tags,
+            "body": body,
+            "mtime": path.stat().st_mtime,
+        })
+    return entries
 
 
 def main():
     since = (date.today() - timedelta(days=DAYS)).isoformat()
     since_fmt = (date.today() - timedelta(days=DAYS)).strftime("%b %-d")
 
-    print(f"Fetching entries since {since}...", file=sys.stderr)
-    pages = query_database(since)
-    print(f"Found {len(pages)} entries.", file=sys.stderr)
+    print(f"Loading entries since {since}...", file=sys.stderr)
+    entries = load_entries(since)
+    print(f"Found {len(entries)} entries.", file=sys.stderr)
 
     grouped = {}
-    for page in pages:
-        date_val = page["properties"]["Date"]["date"]
-        if not date_val:
-            continue
-        d = date_val["start"]
-        grouped.setdefault(d, []).append(page)
+    for entry in entries:
+        grouped.setdefault(entry["date"], []).append(entry)
 
     latest_date = date.fromisoformat(max(grouped)) if grouped else date.today()
     today_fmt = latest_date.strftime("%b %-d, %Y")
@@ -259,19 +305,16 @@ def main():
     body_parts = []
     for d in sorted(grouped, reverse=True):
         entries_html = []
-        for page in sorted(grouped[d], key=lambda p: p.get("last_edited_time", ""), reverse=True):
-            title = html.escape(extract_text(page["properties"]["Title"]["title"]))
-            url = page["properties"]["URL"]["url"] or ""
-            source = html.escape(page["properties"]["Source"]["formula"].get("string", ""))
-            raw_tags = page["properties"].get("Tags", {}).get("multi_select", [])
+        for entry in sorted(grouped[d], key=lambda e: e["mtime"], reverse=True):
+            title = html.escape(entry["title"])
+            url = entry["url"]
+            source = html.escape(get_source(url))
             tags_html = ""
-            if raw_tags:
-                chips = "".join(f'<span class="tag">{html.escape(t["name"])}</span>' for t in raw_tags)
+            if entry["tags"]:
+                chips = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in entry["tags"])
                 tags_html = f'<div class="entry-tags">{chips}</div>'
-
             title_html = f'<a href="{html.escape(url)}">{title}</a>' if url else title
-            blocks = get_blocks(page["id"])
-            notes = blocks_to_html(blocks)
+            notes = markdown_body_to_html(entry["body"])
             notes_html = f'<div class="entry-notes">{notes}</div>' if notes else ""
 
             entries_html.append(f"""
@@ -309,7 +352,7 @@ def main():
 
     today_str = date.today().strftime("%Y-%m-%d")
     out_path = Path(f"Digest {today_str}.html")
-    out_path.write_text(output)
+    out_path.write_text(output, encoding="utf-8")
     print(f"Written to {out_path}", file=sys.stderr)
 
     from weasyprint import HTML
